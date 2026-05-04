@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+:root {
+  --primary-color: #dc2626;
+  --secondary-color: #111827;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --border-color: #e5e7eb;
+  --card-bg: #ffffff;
+  --navbar-bg: #ffffff;
+}
+
+.dark {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border-color: #334155;
+  --card-bg: #1e293b;
+  --navbar-bg: #1e293b;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Roboto', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  @apply bg-slate-50 text-secondary transition-colors duration-300;
+}
+
+.dark body {
+  @apply bg-slate-900 text-slate-100;
+}
+
+/* Custom Material Overrides */
+.mat-mdc-button, .mat-mdc-raised-button {
+  border-radius: 8px !important;
+}
+
+.glass-card {
+  @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
+}
+
+.dark .glass-card {
+  @apply bg-slate-800/80 border-slate-700/50 shadow-slate-950/50;
+}
+
+/* Material Dark Mode Overrides */
+.dark {
+  .mdc-text-field--outline:not(.mdc-text-field--disabled) .mdc-notched-outline__leading,
+  .mdc-text-field--outline:not(.mdc-text-field--disabled) .mdc-notched-outline__notch,
+  .mdc-text-field--outline:not(.mdc-text-field--disabled) .mdc-notched-outline__trailing {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+  }
+
+  .mdc-text-field--outline:not(.mdc-text-field--disabled):not(.mdc-text-field--focused):hover .mdc-notched-outline__leading,
+  .mdc-text-field--outline:not(.mdc-text-field--disabled):not(.mdc-text-field--focused):hover .mdc-notched-outline__notch,
+  .mdc-text-field--outline:not(.mdc-text-field--disabled):not(.mdc-text-field--focused):hover .mdc-notched-outline__trailing {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+  }
+
+  .mat-mdc-form-field-label-wrapper .mdc-floating-label {
+    color: #94a3b8 !important;
+  }
+
+  .mat-mdc-tab-link, .mat-mdc-tab {
+    color: #94a3b8 !important;
+  }
+
+  .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {
+    color: #ffffff !important;
+  }
+
+  .mat-mdc-select-value {
+    color: #f1f5f9 !important;
+  }
+
+  .mat-mdc-select-arrow {
+    color: #94a3b8 !important;
+  }
+}

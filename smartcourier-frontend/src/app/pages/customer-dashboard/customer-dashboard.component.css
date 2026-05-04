@@ -1,0 +1,65 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+aside {
+  width: 290px;
+  min-width: 290px;
+}
+
+
+
+
+.dashboard-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background-color: #f9fafb; /* gray-50 */
+  overflow: hidden;
+}
+
+.content-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.scrollable-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+/* Custom scrollbar for slate-900 sidebar */
+aside::-webkit-scrollbar {
+  width: 4px;
+}
+
+aside::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+/* Animations */
+.animate-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Glass effect for active item */
+.bg-slate-800\/50 {
+  background-color: rgba(30, 41, 59, 0.5);
+}
+
+/* Custom focus ring */
+.focus\:ring-red-500:focus {
+  --tw-ring-color: #EF4444;
+  box-shadow: 0 0 0 2px white, 0 0 0 4px var(--tw-ring-color);
+}

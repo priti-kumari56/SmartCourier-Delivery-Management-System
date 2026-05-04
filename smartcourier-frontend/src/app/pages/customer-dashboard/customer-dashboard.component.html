@@ -1,0 +1,823 @@
+<div class="dashboard-container dark:bg-slate-950 transition-colors duration-300">
+  <!-- Sidebar -->
+  <!-- Sidebar -->
+  <aside class="bg-slate-900 dark:bg-slate-950 flex-shrink-0 flex flex-col border-r border-slate-800">
+
+    <div class="p-6">
+      <div class="mb-4"></div>
+      <nav class="space-y-1">
+        <button (click)="setActiveSection('my-deliveries')"
+                [class]="activeSection() === 'my-deliveries' ? 'bg-slate-800 text-red-400 border-l-4 border-red-500' : 'text-gray-300 hover:bg-slate-800'"
+                class="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium transition-all group">
+          <lucide-icon [name]="Icons.History" class="w-5 h-5"></lucide-icon>
+          My Deliveries
+        </button>
+        <button (click)="setActiveSection('create-delivery')"
+                [class]="activeSection() === 'create-delivery' ? 'bg-slate-800 text-red-400 border-l-4 border-red-500' : 'text-gray-300 hover:bg-slate-800'"
+                class="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium transition-all group">
+          <lucide-icon [name]="Icons.PlusCircle" class="w-5 h-5"></lucide-icon>
+          Create Delivery
+        </button>
+        <button (click)="setActiveSection('track-shipment')"
+                [class]="activeSection() === 'track-shipment' ? 'bg-slate-800 text-red-400 border-l-4 border-red-500' : 'text-gray-300 hover:bg-slate-800'"
+                class="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium transition-all group">
+          <lucide-icon [name]="Icons.Search" class="w-5 h-5"></lucide-icon>
+          Track Shipment
+        </button>
+        <button (click)="setActiveSection('tracking-events')"
+                [class]="activeSection() === 'tracking-events' ? 'bg-slate-800 text-red-400 border-l-4 border-red-500' : 'text-gray-300 hover:bg-slate-800'"
+                class="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium transition-all group">
+          <lucide-icon [name]="Icons.Clock" class="w-5 h-5"></lucide-icon>
+          Tracking Events
+        </button>
+        <button (click)="setActiveSection('upload-docs')"
+                [class]="activeSection() === 'upload-docs' ? 'bg-slate-800 text-red-400 border-l-4 border-red-500' : 'text-gray-300 hover:bg-slate-800'"
+                class="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium transition-all group">
+          <lucide-icon [name]="Icons.Upload" class="w-5 h-5"></lucide-icon>
+          Upload Documents
+        </button>
+        <button (click)="setActiveSection('view-docs')"
+                [class]="activeSection() === 'view-docs' ? 'bg-slate-800 text-red-400 border-l-4 border-red-500' : 'text-gray-300 hover:bg-slate-800'"
+                class="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium transition-all group">
+          <lucide-icon [name]="Icons.FileSearch" class="w-5 h-5"></lucide-icon>
+          View Documents
+        </button>
+        <button (click)="setActiveSection('download-doc')"
+                [class]="activeSection() === 'download-doc' ? 'bg-slate-800 text-red-400 border-l-4 border-red-500' : 'text-gray-300 hover:bg-slate-800'"
+                class="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium transition-all group">
+          <lucide-icon [name]="Icons.Download" class="w-5 h-5"></lucide-icon>
+          Download Document
+        </button>
+        <button (click)="setActiveSection('delivery-proof')"
+                [class]="activeSection() === 'delivery-proof' ? 'bg-slate-800 text-red-400 border-l-4 border-red-500' : 'text-gray-300 hover:bg-slate-800'"
+                class="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium transition-all group">
+          <lucide-icon [name]="Icons.ShieldCheck" class="w-5 h-5"></lucide-icon>
+          Delivery Proof
+        </button>
+        <button (click)="setActiveSection('manage-shipment')"
+                [class]="activeSection() === 'manage-shipment' ? 'bg-slate-800 text-red-400 border-l-4 border-red-500' : 'text-gray-300 hover:bg-slate-800'"
+                class="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium transition-all group">
+          <lucide-icon [name]="Icons.ClipboardList" class="w-5 h-5"></lucide-icon>
+          Manage Shipment
+        </button>
+        <button (click)="setActiveSection('search-delivery')"
+                [class]="activeSection() === 'search-delivery' ? 'bg-slate-800 text-red-400 border-l-4 border-red-500' : 'text-gray-300 hover:bg-slate-800'"
+                class="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium transition-all group">
+          <lucide-icon [name]="Icons.FileSearch" class="w-5 h-5"></lucide-icon>
+          Search by ID
+        </button>
+        <button (click)="setActiveSection('track-by-id')"
+                [class]="activeSection() === 'track-by-id' ? 'bg-slate-800 text-red-400 border-l-4 border-red-500' : 'text-gray-300 hover:bg-slate-800'"
+                class="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium transition-all group">
+          <lucide-icon [name]="Icons.Activity" class="w-5 h-5"></lucide-icon>
+          Track by Delivery ID
+        </button>
+      </nav>
+    </div>
+    
+    <div class="mt-auto p-4 border-t border-slate-800">
+      <button (click)="authService.logout()" class="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-400 hover:text-white transition-colors">
+        <lucide-icon [name]="Icons.LogOut" class="w-5 h-5"></lucide-icon>
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Content Area -->
+  <div class="content-area dark:bg-slate-950">
+    <!-- Scrollable Content -->
+    <main class="scrollable-content">
+      <!-- Loading Spinner -->
+      <div *ngIf="isLoading()" class="flex items-center justify-center py-12">
+        <lucide-icon [name]="Icons.RefreshCw" class="w-8 h-8 text-red-500 animate-spin"></lucide-icon>
+      </div>
+
+      <!-- MY DELIVERIES -->
+      <div *ngIf="activeSection() === 'my-deliveries' && !isLoading()" class="animate-in fade-in slide-in-from-bottom-4 duration-300">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-lg font-bold text-slate-800 dark:text-white">Your Recent Shipments</h2>
+          <button (click)="loadDeliveries()" class="p-2 text-slate-500 hover:text-red-500 transition-colors dark:text-slate-400 dark:hover:text-red-400">
+            <lucide-icon [name]="Icons.RefreshCw" class="w-5 h-5"></lucide-icon>
+          </button>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+          <table class="w-full text-left">
+            <thead class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+              <tr>
+                <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">ID</th>
+                <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tracking No</th>
+                <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Service Type</th>
+                <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Status</th>
+                <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Sender City</th>
+                <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Receiver City</th>
+                <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Created Date</th>
+                <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr *ngFor="let delivery of deliveries()" class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer">
+                <td class="px-6 py-4 font-bold text-red-600 dark:text-red-400 hover:underline cursor-pointer" (click)="$event.stopPropagation(); copyToClipboard(delivery.id!)">#{{ delivery.id }}</td>
+                <td class="px-6 py-4 font-bold text-slate-900 dark:text-white">{{ delivery.trackingNumber }}</td>
+                <td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">{{ delivery.serviceType }}</td>
+                <td class="px-6 py-4">
+                  <span [class]="getStatusClass(delivery.status)" class="px-2 py-1 rounded-full text-xs font-bold">
+                    {{ delivery.status }}
+                  </span>
+                </td>
+                <td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">{{ delivery.senderAddress?.city }}</td>
+                <td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">{{ delivery.receiverAddress?.city }}</td>
+                <td class="px-6 py-4 text-sm text-slate-500 dark:text-slate-500">{{ delivery.createdAt | date:'mediumDate' }}</td>
+                <td class="px-6 py-4 text-sm">
+                  <button (click)="viewDelivery(delivery)" class="text-red-500 dark:text-red-400 font-bold hover:underline">View</button>
+                </td>
+              </tr>
+              <tr *ngIf="deliveries().length === 0">
+                <td colspan="8" class="px-6 py-12 text-center text-slate-400 dark:text-slate-600">
+                  <lucide-icon [name]="Icons.Package" class="w-12 h-12 mx-auto mb-3 opacity-20"></lucide-icon>
+                  No deliveries found.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CREATE DELIVERY -->
+      <div *ngIf="activeSection() === 'create-delivery'" class="max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-300">
+        <form [formGroup]="deliveryForm" (ngSubmit)="createDelivery()" class="space-y-8">
+          <!-- Service Selection -->
+          <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+            <h3 class="text-lg font-bold mb-6 flex items-center gap-2 dark:text-white">
+              <lucide-icon [name]="Icons.Truck" class="w-5 h-5 text-red-500"></lucide-icon>
+              Service Selection
+            </h3>
+            <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-4">Select Service Type <span class="text-red-500">*</span></label>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <label class="relative cursor-pointer">
+                <input type="radio" formControlName="serviceType" value="EXPRESS" class="peer sr-only">
+                <div class="p-4 rounded-xl border-2 border-slate-100 dark:border-slate-800 peer-checked:border-red-500 dark:peer-checked:border-red-500 peer-checked:bg-red-50 dark:peer-checked:bg-red-500/10 transition-all">
+                  <div class="font-bold text-slate-800 dark:text-white">Express</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">1-2 Day Delivery</div>
+                </div>
+              </label>
+              <label class="relative cursor-pointer">
+                <input type="radio" formControlName="serviceType" value="STANDARD" class="peer sr-only">
+                <div class="p-4 rounded-xl border-2 border-slate-100 dark:border-slate-800 peer-checked:border-red-500 dark:peer-checked:border-red-500 peer-checked:bg-red-50 dark:peer-checked:bg-red-500/10 transition-all">
+                  <div class="font-bold text-slate-800 dark:text-white">Standard</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">3-5 Day Delivery</div>
+                </div>
+              </label>
+              <label class="relative cursor-pointer">
+                <input type="radio" formControlName="serviceType" value="SAME_DAY" class="peer sr-only">
+                <div class="p-4 rounded-xl border-2 border-slate-100 dark:border-slate-800 peer-checked:border-red-500 dark:peer-checked:border-red-500 peer-checked:bg-red-50 dark:peer-checked:bg-red-500/10 transition-all">
+                  <div class="font-bold text-slate-800 dark:text-white">Same Day</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Within 24 Hours</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Sender Address -->
+            <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800" formGroupName="senderAddress">
+              <h3 class="text-lg font-bold mb-6 flex items-center gap-2 text-slate-800 dark:text-white">
+                <lucide-icon [name]="Icons.MapPin" class="w-5 h-5 text-red-500"></lucide-icon>
+                Sender Details
+              </h3>
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Full Name <span class="text-red-500">*</span></label>
+                  <input formControlName="fullName" placeholder="Full Name" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Phone <span class="text-red-500">*</span></label>
+                  <input formControlName="phone" placeholder="Phone Number" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Street Address <span class="text-red-500">*</span></label>
+                  <input formControlName="street" placeholder="Street Address" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">City <span class="text-red-500">*</span></label>
+                    <input formControlName="city" placeholder="City" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">State <span class="text-red-500">*</span></label>
+                    <input formControlName="state" placeholder="State" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Pincode <span class="text-red-500">*</span></label>
+                    <input formControlName="pincode" placeholder="Pincode" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Country <span class="text-red-500">*</span></label>
+                    <input formControlName="country" placeholder="Country" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Receiver Address -->
+            <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800" formGroupName="receiverAddress">
+              <h3 class="text-lg font-bold mb-6 flex items-center gap-2 text-slate-800 dark:text-white">
+                <lucide-icon [name]="Icons.MapPin" class="w-5 h-5 text-red-500"></lucide-icon>
+                Receiver Details
+              </h3>
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Full Name <span class="text-red-500">*</span></label>
+                  <input formControlName="fullName" placeholder="Full Name" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Phone <span class="text-red-500">*</span></label>
+                  <input formControlName="phone" placeholder="Phone Number" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Street Address <span class="text-red-500">*</span></label>
+                  <input formControlName="street" placeholder="Street Address" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">City <span class="text-red-500">*</span></label>
+                    <input formControlName="city" placeholder="City" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">State <span class="text-red-500">*</span></label>
+                    <input formControlName="state" placeholder="State" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Pincode <span class="text-red-500">*</span></label>
+                    <input formControlName="pincode" placeholder="Pincode" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Country <span class="text-red-500">*</span></label>
+                    <input formControlName="country" placeholder="Country" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Package Details -->
+          <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800" formGroupName="packageDetails">
+            <h3 class="text-lg font-bold mb-6 flex items-center gap-2 dark:text-white">
+              <lucide-icon [name]="Icons.Package" class="w-5 h-5 text-red-500"></lucide-icon>
+              Package Information
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Description <span class="text-red-500">*</span></label>
+                <textarea formControlName="description" placeholder="Contents description..." rows="3" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none"></textarea>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Weight (kg) <span class="text-red-500">*</span></label>
+                <input type="number" formControlName="weightKg" placeholder="e.g. 0.5" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Category <span class="text-red-500">*</span></label>
+                <select formControlName="category" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+                  <option value="GENERAL">General Items</option>
+                  <option value="FRAGILE">Fragile Items</option>
+                  <option value="ELECTRONICS">Electronics</option>
+                  <option value="DOCUMENTS">Documents</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-3 gap-2 md:col-span-2">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Length (cm) <span class="text-red-500">*</span></label>
+                  <input type="number" formControlName="lengthCm" placeholder="e.g. 30" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Width (cm) <span class="text-red-500">*</span></label>
+                  <input type="number" formControlName="widthCm" placeholder="e.g. 20" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Height (cm) <span class="text-red-500">*</span></label>
+                  <input type="number" formControlName="heightCm" placeholder="e.g. 10" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-4">
+            <button type="submit" [disabled]="deliveryForm.invalid || isLoading()"
+                    class="bg-red-500 hover:bg-red-600 text-white font-bold py-4 px-12 rounded-2xl shadow-xl shadow-red-500/20 transition-all transform hover:-translate-y-1">
+              Confirm & Ship Order
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TRACKING SHIPMENT -->
+      <div *ngIf="activeSection() === 'track-shipment'" class="max-w-2xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-300">
+        <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 mb-8">
+          <div class="flex gap-4">
+            <div class="relative flex-1">
+              <input type="text" [(ngModel)]="trackingNumberInput" placeholder="Enter Tracking Number..." 
+                     class="w-full px-4 py-4 border-2 border-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-xl focus:border-red-500 focus:outline-none transition-all">
+            </div>
+            <button (click)="trackShipment()" class="bg-slate-900 dark:bg-red-500 text-white px-8 rounded-xl font-bold hover:bg-slate-800 dark:hover:bg-red-600 transition-colors">
+              Track
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="trackedDelivery()" id="trackResult" class="space-y-6">
+          <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+            <div class="flex justify-between items-start mb-6">
+              <div>
+                <span class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Tracking Number</span>
+                <h3 class="text-2xl font-bold text-slate-900 dark:text-white">{{ trackedDelivery()?.trackingNumber }}</h3>
+              </div>
+              <span [class]="getStatusClass(trackedDelivery()!.status)" class="px-4 py-2 rounded-lg text-sm font-bold uppercase">
+                {{ trackedDelivery()?.status }}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-8 py-6 border-t border-slate-100 dark:border-slate-800">
+              <div>
+                <div class="text-xs text-slate-400 dark:text-slate-500 font-bold uppercase mb-2">Service Type</div>
+                <div class="font-bold text-slate-800 dark:text-white">{{ trackedDelivery()?.serviceType }}</div>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400 dark:text-slate-500 font-bold uppercase mb-2">Created Date</div>
+                <div class="font-bold text-slate-800 dark:text-white">{{ trackedDelivery()?.createdAt | date:'medium' }}</div>
+              </div>
+              <div class="mt-4">
+                <div class="text-xs text-slate-400 dark:text-slate-500 font-bold uppercase mb-2">From</div>
+                <div class="font-bold text-slate-800 dark:text-white">{{ trackedDelivery()?.senderAddress?.fullName }}</div>
+                <div class="text-sm text-slate-500 dark:text-slate-400">{{ trackedDelivery()?.senderAddress?.city }}, {{ trackedDelivery()?.senderAddress?.country }}</div>
+              </div>
+              <div class="mt-4">
+                <div class="text-xs text-slate-400 dark:text-slate-500 font-bold uppercase mb-2">To</div>
+                <div class="font-bold text-slate-800 dark:text-white">{{ trackedDelivery()?.receiverAddress?.fullName }}</div>
+                <div class="text-sm text-slate-500 dark:text-slate-400">{{ trackedDelivery()?.receiverAddress?.city }}, {{ trackedDelivery()?.receiverAddress?.country }}</div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+               <div class="text-xs text-slate-400 dark:text-slate-500 font-bold uppercase mb-2">Charges</div>
+               <div class="text-lg font-bold text-slate-900 dark:text-white">{{ (trackedDelivery()?.charges?.amount || trackedDelivery()?.charges) | currency }}</div>
+            </div>
+          </div>
+
+          <!-- Tracking History Timeline -->
+          <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+            <h4 class="font-bold text-slate-800 dark:text-white mb-8 flex items-center gap-2">
+              <lucide-icon [name]="Icons.Clock" class="w-5 h-5 text-red-500"></lucide-icon>
+              Tracking History
+            </h4>
+            <div class="space-y-8 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-100 dark:before:bg-slate-800">
+              <div *ngFor="let event of trackingEvents(); let first = first" class="relative pl-10">
+                <div [class]="'absolute left-0 top-1 w-6 h-6 rounded-full border-2 flex items-center justify-center z-10 ' + 
+                            (first ? 'bg-red-500 border-red-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800')">
+                  <div [class]="'w-2 h-2 rounded-full ' + (first ? 'bg-white' : 'bg-slate-300 dark:bg-slate-600')"></div>
+                </div>
+                <div class="flex justify-between items-start gap-4">
+                  <div>
+                    <div class="flex items-center gap-2 mb-1">
+                      <div [class]="'font-bold ' + (first ? 'text-red-600 dark:text-red-400' : 'text-slate-800 dark:text-white')">{{ event.status }}</div>
+                      <span [class]="getStatusClass(event.status)" class="px-2 py-0.5 rounded text-[10px] font-bold uppercase">{{ event.status }}</span>
+                    </div>
+                    <div class="text-sm text-slate-600 dark:text-slate-400 font-medium">{{ event.location }}</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-500 mt-2 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-800 leading-relaxed">{{ event.description || event.note }}</div>
+                  </div>
+                  <div class="text-[10px] font-bold text-slate-400 dark:text-slate-500 whitespace-nowrap bg-slate-50 dark:bg-slate-800/50 px-2 py-1 rounded border border-slate-100 dark:border-slate-800">
+                    {{ (event.timestamp || event.eventTime) | date:'MMM d, h:mm a' }}
+                  </div>
+                </div>
+              </div>
+              <div *ngIf="trackingEvents().length === 0" class="text-slate-400 dark:text-slate-600 text-center py-8 italic bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800">
+                No tracking events available for this shipment yet.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRACKING EVENTS -->
+      <div *ngIf="activeSection() === 'tracking-events'" class="max-w-2xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-300">
+        <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+          <h3 class="text-lg font-bold mb-6 flex items-center gap-2 dark:text-white">
+            <lucide-icon [name]="Icons.Clock" class="w-5 h-5 text-red-500"></lucide-icon>
+            Add Tracking Event
+          </h3>
+          <form [formGroup]="eventForm" (ngSubmit)="submitEvent()" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Tracking Number <span class="text-red-500">*</span></label>
+              <input formControlName="trackingNumber" placeholder="Tracking Number" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Delivery ID <span class="text-red-500">*</span></label>
+              <input formControlName="deliveryId" type="number" placeholder="Delivery ID" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Status <span class="text-red-500">*</span></label>
+              <select formControlName="status" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+                <option value="DRAFT">Draft</option>
+                <option value="BOOKED">Booked</option>
+                <option value="PICKED_UP">Picked Up</option>
+                <option value="IN_TRANSIT">In Transit</option>
+                <option value="OUT_FOR_DELIVERY">Out For Delivery</option>
+                <option value="DELIVERED">Delivered</option>
+                <option value="DELAYED">Delayed</option>
+                <option value="FAILED">Failed</option>
+                <option value="RETURNED">Returned</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Location <span class="text-red-500">*</span></label>
+              <input formControlName="location" placeholder="Location (e.g. New York, NY)" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Description <span class="text-red-500">*</span></label>
+              <textarea formControlName="description" placeholder="Event Description" rows="3" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none"></textarea>
+            </div>
+            <button type="submit" [disabled]="eventForm.invalid || isLoading()" 
+                    class="w-full bg-red-500 text-white font-bold py-3 rounded-xl shadow-lg shadow-red-500/20 disabled:opacity-50 transition-all">
+              Add Tracking Event
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- UPLOAD DOCUMENTS -->
+      <div *ngIf="activeSection() === 'upload-docs'" class="max-w-2xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-300">
+        <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 mb-8">
+          <h3 class="text-lg font-bold mb-6 flex items-center gap-2 dark:text-white">
+            <lucide-icon [name]="Icons.Upload" class="w-5 h-5 text-red-500"></lucide-icon>
+            Upload Shipment Documents
+          </h3>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Tracking Number <span class="text-red-500">*</span></label>
+              <input type="text" [(ngModel)]="trackingNumberInput" placeholder="Tracking Number" 
+                     class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Delivery ID <span class="text-red-500">*</span></label>
+              <input type="number" [(ngModel)]="deliveryIdInput" placeholder="Delivery ID" 
+                     class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">File <span class="text-red-500">*</span></label>
+              <div class="flex items-center justify-center w-full">
+                <label class="flex flex-col items-center justify-center w-full h-32 border-2 border-slate-200 dark:border-slate-800 border-dashed rounded-xl cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                  <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                    <lucide-icon [name]="Icons.Upload" class="w-8 h-8 text-slate-400 dark:text-slate-600 mb-2"></lucide-icon>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">{{ selectedFile ? selectedFile.name : 'Click to upload or drag and drop' }}</p>
+                  </div>
+                  <input type="file" class="hidden" (change)="onFileSelected($event)" />
+                </label>
+              </div>
+            </div>
+            <button (click)="uploadDocument()" [disabled]="!selectedFile || !trackingNumberInput || !deliveryIdInput"
+                    class="w-full bg-red-500 text-white font-bold py-3 rounded-xl shadow-lg shadow-red-500/20 disabled:opacity-50 transition-all">
+              Upload Document
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW DOCUMENTS -->
+      <div *ngIf="activeSection() === 'view-docs'" class="max-w-2xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-300">
+        <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 mb-8">
+          <h3 class="text-lg font-bold mb-6 flex items-center gap-2 dark:text-white">
+            <lucide-icon [name]="Icons.FileSearch" class="w-5 h-5 text-red-500"></lucide-icon>
+            Search Documents
+          </h3>
+          <div class="flex flex-col gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Tracking Number <span class="text-red-500">*</span></label>
+              <input type="text" [(ngModel)]="trackingNumberInput" placeholder="Enter Tracking Number" 
+                     class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+            </div>
+            <button (click)="loadDocuments()" class="bg-slate-900 dark:bg-red-500 text-white px-6 py-2 rounded-lg font-bold hover:bg-slate-800 dark:hover:bg-red-600 transition-colors">Search</button>
+            <p *ngIf="documentError()" class="text-red-500 text-xs mt-2">{{ documentError() }}</p>
+          </div>
+        </div>
+
+
+        <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="font-bold text-slate-800 dark:text-white">Document Results</h3>
+            <span class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase">{{ uploadedDocuments().length }} Found</span>
+          </div>
+          <div class="space-y-4">
+            <div *ngFor="let doc of uploadedDocuments()" class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-800">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-3">
+                  <lucide-icon [name]="Icons.FileText" class="w-5 h-5 text-red-500"></lucide-icon>
+                  <div class="font-bold text-slate-800 dark:text-white">{{ doc.fileName }}</div>
+                </div>
+                <button (click)="downloadDoc(doc.id, doc.fileName)" class="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-lg transition-all">
+                  <lucide-icon [name]="Icons.Download" class="w-5 h-5"></lucide-icon>
+                </button>
+              </div>
+              <div class="grid grid-cols-2 gap-4 text-xs text-slate-500 dark:text-slate-400">
+                <div><span class="font-semibold">Type:</span> {{ getFileTypeLabel(doc.fileType) }}</div>
+                <div><span class="font-semibold">Doc ID:</span> <span class="bg-slate-200 dark:bg-slate-700 px-1 rounded text-slate-700 dark:text-slate-200 font-medium">{{ doc.id }}</span></div>
+                <div><span class="font-semibold">Delivery ID:</span> {{ doc.deliveryId }}</div>
+                <div><span class="font-semibold">Uploaded:</span> {{ doc.uploadedAt ? (doc.uploadedAt | date: 'MMM d, yyyy, h:mm a') : 'Date not available' }}</div>
+                <div><span class="font-semibold">Tracking No:</span> {{ doc.trackingNumber }}</div>
+              </div>
+
+            </div>
+            <div *ngIf="uploadedDocuments().length === 0 && !isLoading() && !documentError() && trackingNumberInput" class="text-center py-8">
+              <p class="text-gray-500 text-sm font-medium">
+                No documents found for this tracking number.
+              </p>
+              <p class="text-gray-400 text-xs mt-1">
+                Please upload documents first from 
+                "Upload Documents" section.
+              </p>
+            </div>
+            <div *ngIf="!trackingNumberInput" class="text-center py-8 text-slate-400 dark:text-slate-600 text-sm italic">
+              Enter a tracking number above to see documents.
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- DOWNLOAD DOCUMENT -->
+      <div *ngIf="activeSection() === 'download-doc'" class="max-w-2xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-300">
+        <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+          <h3 class="text-lg font-bold mb-6 flex items-center gap-2 dark:text-white">
+            <lucide-icon [name]="Icons.Download" class="w-5 h-5 text-red-500"></lucide-icon>
+            Download by Document ID
+          </h3>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Document ID <span class="text-red-500">*</span></label>
+              <input type="number" #docIdInput placeholder="e.g. 101" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+            </div>
+            <button (click)="downloadDoc(+docIdInput.value)" 
+                    class="w-full bg-slate-900 dark:bg-red-500 text-white font-bold py-3 rounded-xl hover:bg-slate-800 dark:hover:bg-red-600 transition-all">
+              Download File
+            </button>
+            <p class="text-gray-500 text-xs mt-2">
+              💡 Document ID is different from Delivery ID. 
+              Go to 
+              <span class="text-red-500 font-medium cursor-pointer underline"
+                    (click)="setActiveSection('view-docs')">
+                View Documents
+              </span>
+              → search by Tracking Number → 
+              each document card shows its Doc ID.
+            </p>
+            <p *ngIf="downloadStatus() === 'error'" class="text-red-500 text-sm mt-2">
+              ❌ Document not found. Please check the 
+              Document ID from View Documents section.
+            </p>
+            <p *ngIf="downloadStatus() === 'success'" class="text-green-500 text-sm mt-2">
+              ✅ Download started successfully.
+            </p>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- DELIVERY PROOF -->
+      <div *ngIf="activeSection() === 'delivery-proof'" class="max-w-2xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-300">
+        <!-- Get Proof -->
+        <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 mb-8">
+          <h3 class="text-lg font-bold mb-6 flex items-center gap-2 dark:text-white">
+            <lucide-icon [name]="Icons.ShieldCheck" class="w-5 h-5 text-red-500"></lucide-icon>
+            Get Delivery Proof
+          </h3>
+          <div class="flex flex-col gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Tracking Number <span class="text-red-500">*</span></label>
+              <input type="text" [(ngModel)]="trackingNumberInput" placeholder="Enter Tracking Number" 
+                     class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+            </div>
+            <button (click)="getProof()" class="bg-slate-900 dark:bg-red-500 text-white px-6 py-2 rounded-lg font-bold hover:bg-slate-800 dark:hover:bg-red-600 transition-colors">Fetch Proof</button>
+            <div *ngIf="proofError()" class="mt-4 p-4 bg-red-50 dark:bg-red-500/10 border border-red-100 dark:border-red-900/30 rounded-xl flex items-center gap-3 text-red-600 dark:text-red-400 animate-in fade-in slide-in-from-top-2">
+              <lucide-icon [name]="Icons.AlertCircle" class="w-5 h-5"></lucide-icon>
+              <span class="text-sm font-medium">{{ proofError() }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Proof (New) -->
+        <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 mb-8">
+          <h3 class="text-lg font-bold mb-6 flex items-center gap-2 dark:text-white">
+            <lucide-icon [name]="Icons.CheckCircle2" class="w-5 h-5 text-green-500"></lucide-icon>
+            Submit New Proof
+          </h3>
+          <form [formGroup]="proofForm" (ngSubmit)="submitProof()" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Tracking Number <span class="text-red-500">*</span></label>
+              <input formControlName="trackingNumber" placeholder="Tracking Number" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Delivery ID <span class="text-red-500">*</span></label>
+              <input formControlName="deliveryId" type="number" placeholder="Delivery ID" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Receiver Name <span class="text-red-500">*</span></label>
+              <input formControlName="receiverName" placeholder="Receiver Name" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Signature (Base64 or Text)</label>
+              <input formControlName="signature" placeholder="Signature" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+            </div>
+            <button type="submit" [disabled]="proofForm.invalid || isLoading()" 
+                    class="w-full bg-green-500 text-white font-bold py-3 rounded-xl shadow-lg shadow-green-500/20 disabled:opacity-50 transition-all">
+              Submit Proof
+            </button>
+          </form>
+        </div>
+
+        <!-- Proof Result -->
+        <div *ngIf="deliveryProof()" id="proofResult" class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <h4 class="font-bold text-slate-800 dark:text-white mb-6 flex items-center gap-2">
+            <lucide-icon [name]="Icons.FileCheck" class="w-5 h-5 text-green-500"></lucide-icon>
+            Electronic Proof of Delivery
+          </h4>
+          <div class="grid grid-cols-2 gap-6 text-sm">
+            <div>
+              <div class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-1">Tracking Number</div>
+              <div class="font-bold text-slate-800 dark:text-white">{{ deliveryProof()?.trackingNumber }}</div>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-1">Delivery ID</div>
+              <div class="font-bold text-red-600 font-black">#{{ deliveryProof()?.deliveryId }}</div>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-1">Receiver Name</div>
+              <div class="font-bold text-slate-800 dark:text-white">{{ deliveryProof()?.receiverName }}</div>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-1">Delivered At</div>
+              <div class="font-bold text-slate-800 dark:text-white">{{ deliveryProof()?.deliveredAt || deliveryProof()?.timestamp || deliveryProof()?.createdAt | date:'medium' }}</div>
+            </div>
+            <div class="col-span-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-2">Signature</div>
+              <div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-100 dark:border-slate-800 italic text-slate-600 dark:text-slate-400">
+                {{ deliveryProof()?.signature || 'No digital signature provided' }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="!deliveryProof()" class="bg-white dark:bg-slate-900 p-12 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 text-center text-slate-400 dark:text-slate-600">
+          <lucide-icon [name]="Icons.ShieldCheck" class="w-12 h-12 mx-auto mb-4 opacity-20"></lucide-icon>
+          <p>Electronic proof of delivery (ePOD) will appear here.</p>
+        </div>
+      </div>
+
+      <!-- MANAGE SHIPMENT (STATUS & SCHEDULE) -->
+      <div *ngIf="activeSection() === 'manage-shipment'" class="max-w-2xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-300 space-y-8">
+        <!-- Update Status -->
+        <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+          <h3 class="text-lg font-bold mb-6 flex items-center gap-2 dark:text-white">
+            <lucide-icon [name]="Icons.RefreshCw" class="w-5 h-5 text-blue-500"></lucide-icon>
+            Update Delivery Status
+          </h3>
+          <form [formGroup]="statusUpdateForm" (ngSubmit)="updateStatus()" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Delivery ID <span class="text-red-500">*</span></label>
+              <input formControlName="id" type="number" placeholder="Enter Delivery ID" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">New Status <span class="text-red-500">*</span></label>
+              <select formControlName="status" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                <option value="DRAFT">Draft</option>
+                <option value="BOOKED">Booked</option>
+                <option value="PICKED_UP">Picked Up</option>
+                <option value="IN_TRANSIT">In Transit</option>
+                <option value="OUT_FOR_DELIVERY">Out For Delivery</option>
+                <option value="DELIVERED">Delivered</option>
+                <option value="DELAYED">Delayed</option>
+                <option value="FAILED">Failed</option>
+                <option value="RETURNED">Returned</option>
+              </select>
+            </div>
+            <button type="submit" [disabled]="statusUpdateForm.invalid || isLoading()" 
+                    class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow-lg shadow-blue-600/20 disabled:opacity-50 transition-all">
+              Update Status
+            </button>
+          </form>
+        </div>
+
+        <!-- Schedule Pickup -->
+        <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+          <h3 class="text-lg font-bold mb-6 flex items-center gap-2 dark:text-white">
+            <lucide-icon [name]="Icons.Clock" class="w-5 h-5 text-orange-500"></lucide-icon>
+            Schedule Pickup
+          </h3>
+          <form [formGroup]="scheduleForm" (ngSubmit)="schedulePickup()" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Delivery ID <span class="text-red-500">*</span></label>
+              <input formControlName="id" type="number" placeholder="Enter Delivery ID" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-orange-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">Scheduled Date & Time <span class="text-red-500">*</span></label>
+              <input formControlName="scheduledPickup" type="datetime-local" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-lg focus:ring-2 focus:ring-orange-500 outline-none">
+            </div>
+            <button type="submit" [disabled]="scheduleForm.invalid || isLoading()" 
+                    class="w-full bg-orange-500 text-white font-bold py-3 rounded-xl shadow-lg shadow-orange-500/20 disabled:opacity-50 transition-all">
+              Schedule Pickup
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- SEARCH BY ID -->
+      <div *ngIf="activeSection() === 'search-delivery'" class="max-w-2xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-300">
+        <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 mb-8">
+          <h3 class="text-lg font-bold mb-6 flex items-center gap-2 dark:text-white">
+            <lucide-icon [name]="Icons.FileSearch" class="w-5 h-5 text-red-500"></lucide-icon>
+            Search Delivery by ID
+          </h3>
+          <div class="flex gap-4">
+            <input type="number" [(ngModel)]="searchIdInput" placeholder="Enter Delivery ID (e.g. 1)" 
+                   class="flex-1 px-4 py-3 border-2 border-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-xl focus:border-red-500 focus:outline-none outline-none">
+            <button (click)="getDeliveryById()" class="bg-slate-900 dark:bg-red-500 text-white px-8 rounded-xl font-bold hover:bg-slate-800 dark:hover:bg-red-600 transition-colors">
+              Search
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="detailDelivery()" id="searchResult" class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 animate-in zoom-in-95 duration-300">
+          <div class="flex justify-between items-center mb-6">
+            <h4 class="font-bold text-slate-900 dark:text-white">Delivery #{{ detailDelivery()?.id }}</h4>
+            <span [class]="getStatusClass(detailDelivery()!.status)" class="px-3 py-1 rounded-full text-xs font-bold uppercase">
+              {{ detailDelivery()?.status }}
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-6 text-sm">
+            <div>
+              <p class="text-slate-400 dark:text-slate-500 font-bold uppercase text-[10px] mb-1">Tracking Number</p>
+              <p class="font-bold dark:text-white">{{ detailDelivery()?.trackingNumber }}</p>
+            </div>
+            <div>
+              <p class="text-slate-400 dark:text-slate-500 font-bold uppercase text-[10px] mb-1">Created At</p>
+              <p class="font-bold dark:text-white">{{ detailDelivery()?.createdAt | date:'medium' }}</p>
+            </div>
+            <div class="col-span-2 py-4 border-t border-slate-100 dark:border-slate-800">
+              <p class="text-slate-400 dark:text-slate-500 font-bold uppercase text-[10px] mb-2">Package Description</p>
+              <p class="text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-lg">{{ detailDelivery()?.packageDetails?.description }}</p>
+            </div>
+            <div>
+              <p class="text-slate-400 dark:text-slate-500 font-bold uppercase text-[10px] mb-1">Weight</p>
+              <p class="font-bold dark:text-white">{{ detailDelivery()?.packageDetails?.weightKg }} kg</p>
+            </div>
+            <div>
+              <p class="text-slate-400 dark:text-slate-500 font-bold uppercase text-[10px] mb-1">Charges</p>
+              <p class="font-bold text-red-600 dark:text-red-400">{{ (detailDelivery()?.charges?.amount || detailDelivery()?.charges) | currency }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRACK BY DELIVERY ID -->
+      <div *ngIf="activeSection() === 'track-by-id'" class="max-w-2xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-300">
+        <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 mb-8">
+          <h3 class="text-lg font-bold mb-6 flex items-center gap-2 dark:text-white">
+            <lucide-icon [name]="Icons.Activity" class="w-5 h-5 text-red-500"></lucide-icon>
+            Track by Delivery ID
+          </h3>
+          <div class="flex gap-4">
+            <input type="number" [(ngModel)]="deliveryIdForTracking" placeholder="Enter Delivery ID" 
+                   class="flex-1 px-4 py-3 border-2 border-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-white rounded-xl focus:border-red-500 focus:outline-none outline-none">
+            <button (click)="trackByDeliveryId()" class="bg-slate-900 dark:bg-red-500 text-white px-8 rounded-xl font-bold hover:bg-slate-800 dark:hover:bg-red-600 transition-colors">
+              Fetch Timeline
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="trackingEvents().length > 0" id="trackByIdResult" class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+          <h4 class="font-bold text-slate-800 dark:text-white mb-8">Tracking Timeline</h4>
+          <div class="space-y-8 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-100 dark:before:bg-slate-800">
+            <div *ngFor="let event of trackingEvents()" class="relative pl-10">
+              <div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-white dark:bg-slate-900 border-2 border-red-500 flex items-center justify-center z-10">
+                <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+              </div>
+              <div class="flex justify-between items-start">
+                <div>
+                  <div class="font-bold text-slate-800 dark:text-white">{{ event.status }}</div>
+                  <div class="text-sm text-slate-600 dark:text-slate-400">{{ event.location }}</div>
+                  <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">{{ event.description }}</div>
+                </div>
+                <div class="text-xs font-bold text-slate-400 dark:text-slate-500">{{ event.timestamp || event.eventTime | date:'short' }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="trackingEvents().length === 0 && deliveryIdForTracking" class="text-center p-8 text-slate-400 italic">
+          No tracking events found for this ID.
+        </div>
+      </div>
+
+
+    </main>
+  </div>
+</div>

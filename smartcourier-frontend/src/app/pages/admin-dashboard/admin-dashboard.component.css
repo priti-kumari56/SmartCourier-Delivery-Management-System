@@ -1,0 +1,199 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dashboard-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background-color: #f8fafc;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  transition: background-color 0.3s ease;
+}
+
+.dark .dashboard-container {
+  background-color: #020617;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(203, 213, 225, 0.5);
+  border-radius: 10px;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(51, 65, 85, 0.5);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}
+
+/* Sidebar Premium Style */
+aside {
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nav-button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-button:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateX(4px);
+}
+
+.nav-button-active {
+  background: linear-gradient(90deg, #dc2626 0%, #ef4444 100%);
+  box-shadow: 0 10px 15px -3px rgba(220, 38, 38, 0.4);
+}
+
+/* Glass Modals */
+.glass-modal {
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.dark .glass-modal {
+  background: rgba(15, 23, 42, 0.8) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Card Enhancements */
+.stat-card {
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.dark .stat-card {
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+  border-color: rgba(220, 38, 38, 0.1);
+}
+
+.dark .stat-card:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+}
+
+/* Button Premium Style */
+.btn-primary {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -4px rgba(220, 38, 38, 0.5);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Animations */
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ... existing animations ... */
+.animate-in {
+  animation: slideInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* TABLE FIXES — Horizontal Scroll Prevention */
+.table-wrapper {
+  width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.constrained-table {
+  width: 100% !important;
+  table-layout: fixed !important;
+}
+
+/* Admin Records Column Widths */
+.admin-records-table .id-col { width: 5%; }
+.admin-records-table .tracking-col { width: 18%; }
+.admin-records-table .email-col { width: 20%; }
+.admin-records-table .status-col { width: 10%; }
+.admin-records-table .route-col { width: 15%; }
+.admin-records-table .charges-col { width: 8%; }
+.admin-records-table .actions-col { width: 24%; }
+
+/* Exceptions Column Widths */
+.exceptions-table .ref-col { width: 8%; }
+.exceptions-table .track-id-col { width: 18%; }
+.exceptions-table .email-col { width: 22%; }
+.exceptions-table .status-col { width: 10%; }
+.exceptions-table .route-col { width: 17%; }
+.exceptions-table .intervene-col { width: 25%; }
+
+/* Compact Actions Column */
+.status-dropdown, select {
+  max-width: 110px;
+  font-size: 11px !important;
+  padding: 4px 8px !important;
+}
+
+.action-buttons-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px !important;
+  flex-wrap: nowrap;
+}
+
+/* Text Overflow for long cells */
+.tracking-col, .email-col, .track-id-col {
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Main content wrapper constraint */
+main {
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* Table Row Hover */
+tr:hover {
+  background-color: #f8fafc; /* slate-50 */
+}
+/* ... rest of the file ... */
+
+.dark tr:hover {
+  background-color: #1e293b; /* slate-800 */
+}
+
+/* Status Badges Base */
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}

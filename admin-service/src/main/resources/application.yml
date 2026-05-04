@@ -1,0 +1,8 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: admin-service
+  config:
+    import: optional:file:.env[.properties],optional:configserver:http://localhost:8888

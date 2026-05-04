@@ -1,0 +1,1438 @@
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <aside class="w-64 bg-slate-900 flex-shrink-0 flex flex-col shadow-2xl">
+    <div class="p-6 flex flex-col h-full">
+      <div class="mb-10">
+        <!-- Logo removed as per request -->
+      </div>
+
+      <nav class="space-y-2 flex-1">
+        <button (click)="setActiveSection('overview')"
+          [class]="activeSection() === 'overview' ? 'nav-button-active text-white shadow-lg' : 'text-gray-400 hover:bg-slate-800/50 hover:text-white'"
+          class="w-full flex items-center gap-3 px-4 py-3 text-sm font-semibold rounded-xl nav-button transition-all">
+          <lucide-icon [name]="Icons.LayoutDashboard" class="w-5 h-5"></lucide-icon>
+          Dashboard
+        </button>
+        <button (click)="setActiveSection('admin-records')"
+          [class]="activeSection() === 'admin-records' ? 'nav-button-active text-white shadow-lg' : 'text-gray-400 hover:bg-slate-800/50 hover:text-white'"
+          class="w-full flex items-center gap-3 px-4 py-3 text-sm font-semibold rounded-xl nav-button transition-all">
+          <lucide-icon [name]="Icons.ClipboardList" class="w-5 h-5"></lucide-icon>
+          Admin Records
+        </button>
+        <button (click)="setActiveSection('exceptions')"
+          [class]="activeSection() === 'exceptions' ? 'nav-button-active text-white shadow-lg' : 'text-gray-400 hover:bg-slate-800/50 hover:text-white'"
+          class="w-full flex items-center gap-3 px-4 py-3 text-sm font-semibold rounded-xl nav-button transition-all">
+          <lucide-icon [name]="Icons.AlertTriangle" class="w-5 h-5"></lucide-icon>
+          Exceptions
+        </button>
+        <button (click)="setActiveSection('reports')"
+          [class]="activeSection() === 'reports' ? 'nav-button-active text-white shadow-lg' : 'text-gray-400 hover:bg-slate-800/50 hover:text-white'"
+          class="w-full flex items-center gap-3 px-4 py-3 text-sm font-semibold rounded-xl nav-button transition-all">
+          <lucide-icon [name]="Icons.FileBarChart" class="w-5 h-5"></lucide-icon>
+          Reports
+        </button>
+        <button (click)="setActiveSection('feign-tools')"
+          [class]="activeSection() === 'feign-tools' ? 'nav-button-active text-white shadow-lg' : 'text-gray-400 hover:bg-slate-800/50 hover:text-white'"
+          class="w-full flex items-center gap-3 px-4 py-3 text-sm font-semibold rounded-xl nav-button transition-all">
+          <lucide-icon [name]="Icons.Globe" class="w-5 h-5"></lucide-icon>
+          Service Bridge
+        </button>
+        <button (click)="setActiveSection('users')"
+          [class]="activeSection() === 'users' ? 'nav-button-active text-white shadow-lg' : 'text-gray-400 hover:bg-slate-800/50 hover:text-white'"
+          class="w-full flex items-center gap-3 px-4 py-3 text-sm font-semibold rounded-xl nav-button transition-all">
+          <lucide-icon [name]="Icons.Users" class="w-5 h-5"></lucide-icon>
+          Users
+        </button>
+      </nav>
+
+      <div class="mt-auto pt-6 border-t border-slate-800/50">
+        <div class="flex items-center gap-3 mb-6 px-4 py-3 bg-slate-800/30 rounded-2xl border border-slate-700/30">
+          <div
+            class="w-10 h-10 rounded-full bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center text-white font-bold shadow-lg">
+            {{ authService.currentUser()?.fullName?.charAt(0) || 'A' }}
+          </div>
+          <div class="flex-1 overflow-hidden">
+            <p class="text-sm font-bold text-white truncate">{{ authService.currentUser()?.fullName || 'Admin' }}</p>
+            <p class="text-[10px] text-gray-500 truncate uppercase tracking-widest">{{ authService.currentUser()?.role
+              || 'Administrator' }}</p>
+          </div>
+        </div>
+        <button (click)="authService.logout()"
+          class="w-full flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-red-400 transition-colors font-bold text-sm rounded-xl hover:bg-red-500/10">
+          <lucide-icon [name]="Icons.LogOut" class="w-5 h-5"></lucide-icon>
+          Logout
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Content -->
+  <div class="flex-1 flex flex-col overflow-hidden">
+    <main
+      class="flex-1 overflow-y-auto p-6 custom-scrollbar bg-slate-50/50 dark:bg-slate-950/50 transition-colors duration-300">
+
+      <!-- SECTION 1 — OVERVIEW -->
+      <div *ngIf="activeSection() === 'overview'" class="animate-in space-y-6">
+        <div class="flex justify-between items-end">
+          <div>
+            <p class="text-sm font-bold text-red-600 uppercase tracking-widest mb-1">System Pulse</p>
+            <h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Dashboard Overview</h2>
+          </div>
+          <div class="text-right">
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Last Updated</p>
+            <p class="text-sm font-bold text-slate-600">{{ lastUpdated() }}</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Total Deliveries -->
+          <div
+            class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 stat-card relative overflow-hidden group">
+            <div
+              class="absolute top-0 right-0 w-24 h-24 bg-slate-50 dark:bg-slate-800 rounded-full -mr-12 -mt-12 transition-all group-hover:scale-150 group-hover:bg-slate-100 dark:group-hover:bg-slate-700">
+            </div>
+            <div class="relative z-10">
+              <div class="flex justify-between items-start mb-4">
+                <div class="p-2 bg-slate-100 dark:bg-slate-800 rounded-xl text-slate-600 dark:text-slate-400">
+                  <lucide-icon [name]="Icons.Package" class="w-6 h-6"></lucide-icon>
+                </div>
+              </div>
+              <p class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-tighter mb-1">Total
+                Deliveries</p>
+              <h3 class="text-4xl font-black text-slate-900 dark:text-white tracking-tight">{{ stats()?.totalDeliveries
+                || 0 }}</h3>
+            </div>
+          </div>
+          <!-- Delivered -->
+          <div
+            class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 stat-card relative overflow-hidden group">
+            <div
+              class="absolute top-0 right-0 w-24 h-24 bg-green-50 dark:bg-green-900/10 rounded-full -mr-12 -mt-12 transition-all group-hover:scale-150 group-hover:bg-green-100/50 dark:group-hover:bg-green-900/20">
+            </div>
+            <div class="relative z-10">
+              <div class="flex justify-between items-start mb-4">
+                <div class="p-2 bg-green-50 dark:bg-green-900/20 rounded-xl text-green-600 dark:text-green-400">
+                  <lucide-icon [name]="Icons.CheckCircle2" class="w-6 h-6"></lucide-icon>
+                </div>
+              </div>
+              <p class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-tighter mb-1">Delivered
+                ✅</p>
+              <h3 class="text-4xl font-black text-slate-900 dark:text-white tracking-tight">{{ stats()?.totalDelivered
+                || 0 }}</h3>
+            </div>
+          </div>
+          <!-- In Transit -->
+          <div
+            class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 stat-card relative overflow-hidden group">
+            <div
+              class="absolute top-0 right-0 w-24 h-24 bg-blue-50 dark:bg-blue-900/10 rounded-full -mr-12 -mt-12 transition-all group-hover:scale-150 group-hover:bg-blue-100/50 dark:group-hover:bg-blue-900/20">
+            </div>
+            <div class="relative z-10">
+              <div class="flex justify-between items-start mb-4">
+                <div class="p-2 bg-blue-50 dark:bg-blue-900/20 rounded-xl text-blue-600 dark:text-blue-400">
+                  <lucide-icon [name]="Icons.Truck" class="w-6 h-6"></lucide-icon>
+                </div>
+              </div>
+              <p class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-tighter mb-1">In Transit
+                🚚</p>
+              <h3 class="text-4xl font-black text-slate-900 dark:text-white tracking-tight">{{ stats()?.totalInTransit
+                || 0 }}</h3>
+            </div>
+          </div>
+          <!-- Pending -->
+          <div
+            class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 stat-card relative overflow-hidden group">
+            <div
+              class="absolute top-0 right-0 w-24 h-24 bg-indigo-50 dark:bg-indigo-900/10 rounded-full -mr-12 -mt-12 transition-all group-hover:scale-150 group-hover:bg-indigo-100/50 dark:group-hover:bg-indigo-900/20">
+            </div>
+            <div class="relative z-10">
+              <div class="flex justify-between items-start mb-4">
+                <div class="p-2 bg-indigo-50 dark:bg-indigo-900/20 rounded-xl text-indigo-600 dark:text-indigo-400">
+                  <lucide-icon [name]="Icons.Clock" class="w-6 h-6"></lucide-icon>
+                </div>
+              </div>
+              <p class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-tighter mb-1">Pending ⏳
+              </p>
+              <h3 class="text-4xl font-black text-slate-900 dark:text-white tracking-tight">{{ stats()?.totalPending ||
+                0 }}</h3>
+            </div>
+          </div>
+          <!-- Delayed -->
+          <div
+            class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 stat-card relative overflow-hidden group">
+            <div
+              class="absolute top-0 right-0 w-24 h-24 bg-yellow-50 dark:bg-yellow-900/10 rounded-full -mr-12 -mt-12 transition-all group-hover:scale-150 group-hover:bg-yellow-100/50 dark:group-hover:bg-yellow-900/20">
+            </div>
+            <div class="relative z-10">
+              <div class="flex justify-between items-start mb-4">
+                <div class="p-2 bg-yellow-50 dark:bg-yellow-900/20 rounded-xl text-yellow-600 dark:text-yellow-400">
+                  <lucide-icon [name]="Icons.AlertTriangle" class="w-6 h-6"></lucide-icon>
+                </div>
+              </div>
+              <p class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-tighter mb-1">Delayed ⚠️
+              </p>
+              <h3 class="text-4xl font-black text-yellow-600 dark:text-yellow-500 tracking-tight">{{
+                stats()?.totalDelayed || 0 }}</h3>
+            </div>
+          </div>
+          <!-- Failed -->
+          <div
+            class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 stat-card relative overflow-hidden group">
+            <div
+              class="absolute top-0 right-0 w-24 h-24 bg-red-50 dark:bg-red-900/10 rounded-full -mr-12 -mt-12 transition-all group-hover:scale-150 group-hover:bg-red-100/50 dark:group-hover:bg-red-900/20">
+            </div>
+            <div class="relative z-10">
+              <div class="flex justify-between items-start mb-4">
+                <div class="p-2 bg-red-50 dark:bg-red-900/20 rounded-xl text-red-600 dark:text-red-400">
+                  <lucide-icon [name]="Icons.Activity" class="w-6 h-6"></lucide-icon>
+                </div>
+              </div>
+              <p class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-tighter mb-1">Failed ❌
+              </p>
+              <h3 class="text-4xl font-black text-red-600 dark:text-red-500 tracking-tight">{{ stats()?.totalFailed || 0
+                }}</h3>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-gradient-to-r from-slate-900 to-slate-800 dark:from-slate-800 dark:to-slate-950 p-10 rounded-3xl shadow-xl shadow-slate-200 dark:shadow-none relative overflow-hidden group animate-in border border-slate-800/50">
+          <div
+            class="absolute top-0 right-0 w-64 h-64 bg-red-600/10 rounded-full -mr-32 -mt-32 transition-all group-hover:scale-125">
+          </div>
+          <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="flex flex-col items-center md:items-start">
+              <div class="p-3 bg-red-600 rounded-2xl mb-4 shadow-lg shadow-red-500/20">
+                <lucide-icon [name]="Icons.TrendingUp" class="w-8 h-8 text-white"></lucide-icon>
+              </div>
+              <p class="text-slate-400 font-bold uppercase tracking-widest text-xs mb-1">Overall Performance</p>
+              <h3 class="text-white text-lg font-bold">Total System Revenue 💰</h3>
+            </div>
+            <div class="text-center md:text-right">
+              <h4 class="text-6xl font-black text-white tracking-tighter">₹{{ stats()?.totalRevenue | number:'1.2-2' }}
+              </h4>
+              <p class="text-red-400 font-bold text-sm mt-2 flex items-center justify-center md:justify-end gap-1">
+                <lucide-icon [name]="Icons.TrendingUp" class="w-4 h-4"></lucide-icon>
+                +12.5% from last month
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2 — ADMIN RECORDS -->
+      <div *ngIf="activeSection() === 'admin-records'" class="animate-in space-y-8">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Admin Delivery Records</h2>
+          <button (click)="showCreateModal.set(true)"
+            class="btn-primary text-white px-6 py-3 rounded-2xl font-black text-xs uppercase tracking-widest shadow-lg shadow-red-500/20 flex items-center gap-2">
+            <lucide-icon [name]="Icons.PlusCircle" class="w-4 h-4"></lucide-icon>
+            Create Delivery
+          </button>
+        </div>
+
+        <!-- Place 2 — Admin Records filter tabs -->
+        <div class="flex flex-wrap gap-2 mb-8">
+          <button (click)="setStatusFilter('ALL')"
+            [class]="selectedStatusFilter() === 'ALL' ? 'bg-red-600 text-white shadow-lg shadow-red-500/30' : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800'"
+            class="px-5 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all">All</button>
+          <button
+            *ngFor="let s of ['DRAFT', 'BOOKED', 'PICKED_UP', 'IN_TRANSIT', 'OUT_FOR_DELIVERY', 'DELIVERED', 'DELAYED', 'FAILED', 'RETURNED']"
+            (click)="setStatusFilter(s)"
+            [class]="selectedStatusFilter() === s ? 'bg-red-600 text-white shadow-lg shadow-red-500/30' : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800'"
+            class="px-5 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all">{{ s
+            }}</button>
+        </div>
+
+
+        <!-- 2A — All Deliveries Table -->
+        <div
+          class="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+          <div class="p-8 border-b border-slate-50 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-800/10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+              <div class="flex-1 w-full max-w-md">
+                <label
+                  class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest block mb-2">Find
+                  Record by ID</label>
+                <div class="flex gap-2">
+                  <div class="relative flex-1">
+                    <lucide-icon [name]="Icons.Search"
+                      class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 z-10"></lucide-icon>
+                    <input type="number" [(ngModel)]="adminSearchIdInput" placeholder="Enter Record ID..."
+                      class="border-2 border-slate-100 dark:border-slate-800 rounded-xl pl-12 pr-4 py-2.5 w-full focus:outline-none focus:border-red-500 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 transition-all font-bold text-sm">
+                  </div>
+                  <button (click)="getAdminDelivery()"
+                    class="bg-slate-900 dark:bg-red-600 text-white px-6 rounded-xl font-black text-xs shadow-lg flex items-center gap-2">
+                    <lucide-icon [name]="Icons.Search" class="w-4 h-4"></lucide-icon>
+                    Search
+                  </button>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight">Records Registry</h3>
+                <button (click)="loadAdminDeliveries()"
+                  class="p-3 bg-white dark:bg-slate-800 text-slate-400 hover:text-red-600 rounded-xl shadow-sm transition-all">
+                  <lucide-icon [name]="Icons.RefreshCw" [class]="isLoading() ? 'animate-spin' : ''"
+                    class="w-5 h-5"></lucide-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Search Result for Admin Records -->
+          <div *ngIf="adminDetailDelivery()"
+            class="p-8 bg-red-50/30 dark:bg-red-900/10 border-b border-slate-100 dark:border-slate-800 animate-in">
+            <div
+              class="flex justify-between items-center bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-red-100 dark:border-red-900/30 relative">
+              <button (click)="adminDetailDelivery.set(null)"
+                class="absolute top-2 right-2 p-2 text-slate-300 hover:text-red-500 transition-colors"><lucide-icon
+                  [name]="Icons.RefreshCw" class="w-4 h-4 rotate-45"></lucide-icon></button>
+              <div class="flex items-center gap-6">
+                <div
+                  class="w-12 h-12 rounded-2xl bg-red-600 flex items-center justify-center text-white text-xl font-black shadow-lg">
+                  #{{ adminDetailDelivery().id }}
+                </div>
+                <div>
+                  <h4 class="text-lg font-black text-slate-900 dark:text-white">{{ adminDetailDelivery().trackingNumber
+                    }}</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">{{
+                    adminDetailDelivery().customerEmail }}</p>
+                  <div class="flex items-center gap-2 mt-2">
+                    <span [class]="getStatusClass(adminDetailDelivery().status)"
+                      class="px-3 py-1 rounded-full text-[8px] font-black uppercase border border-black/5">{{
+                      adminDetailDelivery().status }}</span>
+                    <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">{{
+                      adminDetailDelivery().serviceType }}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button (click)="viewDetail(adminDetailDelivery())"
+                  class="px-6 py-2.5 bg-slate-900 text-white rounded-xl font-black text-[10px] uppercase shadow-lg active:scale-95 transition-all">Full
+                  Profile</button>
+                <button (click)="deleteDelivery(adminDetailDelivery().id); adminDetailDelivery.set(null)"
+                  class="px-6 py-2.5 bg-red-100 text-red-600 rounded-xl font-black text-[10px] uppercase hover:bg-red-600 hover:text-white transition-all">Delete</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Search Error State -->
+          <div *ngIf="adminSearchError()"
+            class="p-8 bg-red-50/50 dark:bg-red-900/10 border-b border-slate-100 dark:border-slate-800 animate-in">
+            <div
+              class="flex items-center gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-red-200 dark:border-red-900/30">
+              <div
+                class="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-900/50 flex items-center justify-center text-red-600 dark:text-red-400">
+                <lucide-icon [name]="Icons.RefreshCw" class="w-5 h-5 rotate-45"></lucide-icon>
+              </div>
+              <div>
+                <h4 class="text-sm font-black text-slate-900 dark:text-white">Record Not Found</h4>
+                <p class="text-[10px] font-bold text-slate-500 dark:text-slate-400">No delivery exists with ID #{{
+                  adminSearchIdInput }}</p>
+              </div>
+              <button (click)="adminSearchError.set(false)"
+                class="ml-auto text-xs font-black text-slate-400 hover:text-slate-600 uppercase tracking-widest">Dismiss</button>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="constrained-table admin-records-table text-left">
+              <thead
+                class="bg-slate-50/50 dark:bg-slate-800/50 text-[10px] uppercase text-slate-400 dark:text-slate-500 font-black tracking-widest">
+                <tr>
+                  <th class="px-8 py-5 id-col">ID</th>
+                  <th class="px-8 py-5 tracking-col">Tracking No</th>
+                  <th class="px-8 py-5 email-col">Customer Email</th>
+                  <th class="px-8 py-5 status-col text-center">Status</th>
+                  <th class="px-8 py-5 route-col">Route</th>
+                  <th class="px-8 py-5 charges-col">Charges</th>
+                  <th class="px-8 py-5 actions-col text-center">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-50 dark:divide-slate-800">
+                <tr *ngFor="let d of adminDeliveries()"
+                  class="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors group">
+                  <td class="px-8 py-6 font-black text-slate-900 dark:text-white id-col">#{{ d.id }}</td>
+                  <td class="px-8 py-6 text-slate-500 dark:text-slate-400 font-mono text-xs tracking-col">{{
+                    d.trackingNumber }}</td>
+                  <td class="px-8 py-6 text-slate-600 dark:text-slate-300 email-col font-medium">{{ d.customerEmail }}
+                  </td>
+                  <td class="px-8 py-6 text-center status-col">
+                    <span [class]="getStatusClass(d.status)"
+                      class="px-4 py-1.5 rounded-full text-[10px] font-black uppercase whitespace-nowrap shadow-sm border border-black/5">
+                      {{ d.status }}
+                    </span>
+                  </td>
+                  <td class="px-8 py-6 text-slate-500 dark:text-slate-400 text-xs font-medium route-col">
+                    <div class="flex items-center gap-1">
+                      {{ d.senderCity }}
+                      <lucide-icon [name]="Icons.TrendingUp"
+                        class="w-3 h-3 text-slate-300 dark:text-slate-600 rotate-90"></lucide-icon>
+                      {{ d.receiverCity }}
+                    </div>
+                  </td>
+                  <td class="px-8 py-6 font-black text-slate-900 dark:text-white whitespace-nowrap charges-col">₹{{
+                    d.charges | number:'1.0-0' }}</td>
+                  <td class="px-8 py-6 actions-col">
+                    <div class="action-buttons-container">
+                      <button (click)="viewDetail(d)" title="View Details"
+                        class="p-2 text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-xl transition-all scale-90 hover:scale-100"><lucide-icon
+                          [name]="Icons.FileSearch" class="w-4 h-4"></lucide-icon></button>
+
+                      <!-- Quick Status Dropdown -->
+                      <select (change)="quickStatusUpdate(d, $any($event.target).value)"
+                        class="status-dropdown text-[9px] font-black uppercase bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-red-500/20 cursor-pointer outline-none">
+                        <option
+                          *ngFor="let s of ['DRAFT', 'BOOKED', 'PICKED_UP', 'IN_TRANSIT', 'OUT_FOR_DELIVERY', 'DELIVERED', 'DELAYED', 'FAILED', 'RETURNED']"
+                          [value]="s" [selected]="d.status === s">{{ s }}</option>
+                      </select>
+
+                      <button (click)="openFlagModal(d)" title="Flag Exception"
+                        class="p-2 text-yellow-600 bg-yellow-50 hover:bg-yellow-100 rounded-xl transition-all scale-90 hover:scale-100"><lucide-icon
+                          [name]="Icons.Flag" class="w-4 h-4"></lucide-icon></button>
+                      <button (click)="openResolveModal(d)" title="Resolve Exception"
+                        class="p-2 text-green-600 bg-green-50 hover:bg-green-100 rounded-xl transition-all scale-90 hover:scale-100"><lucide-icon
+                          [name]="Icons.CheckCircle2" class="w-4 h-4"></lucide-icon></button>
+                      <button (click)="deleteDelivery(d.id)" title="Delete Record"
+                        class="p-2 text-red-600 bg-red-50 hover:bg-red-100 rounded-xl transition-all scale-90 hover:scale-100"><lucide-icon
+                          [name]="Icons.Trash2" class="w-4 h-4"></lucide-icon></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="adminDeliveries().length === 0">
+                  <td colspan="7" class="px-10 py-32 text-center">
+                    <div class="flex flex-col items-center gap-6 animate-in fade-in zoom-in duration-500">
+                      <div
+                        class="w-24 h-24 bg-slate-50 dark:bg-slate-800 rounded-[2rem] flex items-center justify-center text-slate-300">
+                        <lucide-icon [name]="Icons.Box" class="w-12 h-12"></lucide-icon>
+                      </div>
+                      <div class="space-y-1">
+                        <p class="font-black text-2xl text-slate-900 dark:text-white tracking-tight">No records found
+                        </p>
+                        <p class="text-slate-400 dark:text-slate-500 font-medium text-sm">There are no shipments
+                          matching your criteria.</p>
+                      </div>
+                      <button (click)="loadAdminDeliveries()"
+                        class="text-red-600 font-black text-xs uppercase tracking-widest hover:underline decoration-2 underline-offset-4">Refresh
+                        Records</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3 — EXCEPTIONS -->
+      <div *ngIf="activeSection() === 'exceptions'" class="animate-in space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p class="text-sm font-black text-red-600 uppercase tracking-widest mb-1">Issue Resolution</p>
+            <h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Exception Management</h2>
+          </div>
+          <button (click)="loadExceptions()"
+            class="p-3 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 text-slate-400 hover:text-red-600 rounded-2xl shadow-sm transition-all flex items-center gap-2 font-bold text-xs">
+            <lucide-icon [name]="Icons.RefreshCw" [class]="isLoading() ? 'animate-spin' : ''"
+              class="w-4 h-4"></lucide-icon>
+            Sync Exceptions
+          </button>
+        </div>
+
+        <!-- Industry Level Status Tabs -->
+        <div
+          class="flex flex-wrap gap-2 p-2 bg-slate-100/50 dark:bg-slate-800/50 rounded-[2rem] border border-slate-200/50 dark:border-slate-700/50">
+          <button
+            *ngFor="let s of ['DELAYED', 'FAILED', 'RETURNED', 'DRAFT', 'BOOKED', 'PICKED_UP', 'IN_TRANSIT', 'OUT_FOR_DELIVERY', 'DELIVERED']"
+            (click)="setExceptionTab(s)"
+            [class]="activeExceptionTab() === s ? 'bg-white dark:bg-slate-700 text-red-600 shadow-md ring-1 ring-black/5 dark:ring-white/10' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-white/50 dark:hover:bg-slate-700/50'"
+            class="px-6 py-3 rounded-[1.5rem] font-black text-[10px] uppercase tracking-widest transition-all flex items-center gap-2">
+            <div [class]="activeExceptionTab() === s ? 'bg-red-600' : 'bg-slate-300 dark:bg-slate-600'"
+              class="w-1.5 h-1.5 rounded-full transition-colors"></div>
+            {{ s }}
+          </button>
+        </div>
+
+        <div
+          class="bg-white dark:bg-slate-900 rounded-[2.5rem] shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-800 overflow-hidden">
+          <div class="table-wrapper">
+            <table class="constrained-table exceptions-table text-left">
+              <thead
+                class="bg-slate-50/80 dark:bg-slate-800/80 backdrop-blur-sm text-[10px] uppercase text-slate-400 dark:text-slate-500 font-black tracking-widest">
+                <tr>
+                  <th class="px-10 py-6 ref-col">Reference ID</th>
+                  <th class="px-10 py-6 track-id-col">Tracking Identity</th>
+                  <th class="px-10 py-6 email-col">Customer Email</th>
+                  <th class="px-10 py-6 status-col">System Status</th>
+                  <th class="px-10 py-6 route-col">Logistics Route</th>
+                  <th class="px-10 py-6 intervene-col text-center">Intervention</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-50 dark:divide-slate-800">
+                <tr *ngFor="let d of exceptionDeliveries()"
+                  class="hover:bg-slate-50/80 dark:hover:bg-slate-800/80 transition-all duration-300 group">
+                  <td class="px-10 py-8 ref-col">
+                    <span
+                      class="font-black text-slate-900 dark:text-white group-hover:text-red-600 transition-colors">#{{
+                      d.id }}</span>
+                  </td>
+                  <td class="px-10 py-8 track-id-col">
+                    <div class="flex flex-col">
+                      <span class="text-slate-500 dark:text-slate-400 font-mono text-xs font-bold">{{ d.trackingNumber
+                        }}</span>
+                      <span
+                        class="text-[9px] text-slate-300 dark:text-slate-600 uppercase font-black tracking-tighter mt-1">{{
+                        d.serviceType || 'STANDARD' }} SERVICE</span>
+                    </div>
+                  </td>
+                  <td class="px-10 py-8 email-col">
+                    <div class="flex items-center gap-3">
+                      <div
+                        class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 font-bold text-xs">
+                        {{ d.customerEmail?.charAt(0) }}
+                      </div>
+                      <span class="text-slate-600 dark:text-slate-300 font-bold text-sm">{{ d.customerEmail }}</span>
+                    </div>
+                  </td>
+                  <td class="px-10 py-8 status-col">
+                    <span [class]="getStatusClass(d.status)"
+                      class="px-5 py-2 rounded-full text-[10px] font-black uppercase shadow-sm border border-black/5 inline-block">
+                      {{ d.status }}
+                    </span>
+                  </td>
+                  <td class="px-10 py-8 route-col">
+                    <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-xs font-bold">
+                      <span
+                        class="bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-lg text-slate-600 dark:text-slate-300">{{
+                        d.senderCity }}</span>
+                      <lucide-icon [name]="Icons.TrendingUp"
+                        class="w-3 h-3 text-slate-300 dark:text-slate-600 rotate-90"></lucide-icon>
+                      <span class="bg-red-50 dark:bg-red-900/20 px-2 py-1 rounded-lg text-red-600 dark:text-red-400">{{
+                        d.receiverCity }}</span>
+                    </div>
+                  </td>
+                  <td class="px-10 py-8 intervene-col">
+                    <div class="action-buttons-container">
+                      <button (click)="openFlagModal(d)"
+                        class="px-6 py-2.5 bg-yellow-500 text-white rounded-2xl font-black text-[10px] uppercase hover:bg-yellow-600 transition-all shadow-lg shadow-yellow-500/20 active:scale-95">
+                        Flag
+                      </button>
+                      <button (click)="openResolveModal(d)"
+                        class="px-6 py-2.5 bg-green-600 text-white rounded-2xl font-black text-[10px] uppercase hover:bg-green-700 transition-all shadow-lg shadow-green-600/20 active:scale-95">
+                        Resolve
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="exceptionDeliveries().length === 0">
+                  <td colspan="6" class="px-10 py-32 text-center">
+                    <div class="flex flex-col items-center gap-6 animate-in fade-in zoom-in duration-500">
+                      <div
+                        class="w-24 h-24 bg-green-50 dark:bg-green-900/20 rounded-[2rem] flex items-center justify-center text-green-500 dark:text-green-400 shadow-inner">
+                        <lucide-icon [name]="Icons.CheckCircle2" class="w-12 h-12"></lucide-icon>
+                      </div>
+                      <div class="space-y-1">
+                        <p class="font-black text-2xl text-slate-900 dark:text-white tracking-tight">Queue is Clear ✅
+                        </p>
+                        <p class="text-slate-400 dark:text-slate-500 font-medium text-sm">No shipments found in <span
+                            class="text-red-500 font-bold">{{ activeExceptionTab() }}</span> status.</p>
+                      </div>
+                      <button (click)="loadExceptions()"
+                        class="text-red-600 font-black text-xs uppercase tracking-widest hover:underline decoration-2 underline-offset-4">Check
+                        Again</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4 — REPORTS -->
+      <div *ngIf="activeSection() === 'reports'" class="animate-in space-y-8">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">System Analytics</h2>
+          <button (click)="loadReports()"
+            class="flex items-center gap-2 bg-slate-900 dark:bg-red-600 text-white px-6 py-3 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-slate-800 dark:hover:bg-red-700 transition-all shadow-lg shadow-slate-200 dark:shadow-none">
+            <lucide-icon [name]="Icons.RefreshCw" [class]="isLoading() ? 'animate-spin' : ''"
+              class="w-4 h-4"></lucide-icon>
+            Regenerate
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8" *ngIf="reports(); else noReports">
+          <div
+            class="bg-gradient-to-br from-white to-slate-50 dark:from-slate-900 dark:to-slate-800 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center justify-between group">
+            <div>
+              <p class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-2">
+                Aggregate Deliveries</p>
+              <h3 class="text-5xl font-black text-slate-900 dark:text-white tracking-tighter">{{
+                reports()?.totalDeliveries }}</h3>
+            </div>
+            <div
+              class="w-16 h-16 rounded-3xl bg-blue-500/10 flex items-center justify-center transition-all group-hover:scale-110 group-hover:bg-blue-500 group-hover:text-white">
+              <lucide-icon [name]="Icons.Package" class="w-8 h-8"></lucide-icon>
+            </div>
+          </div>
+          <div
+            class="bg-gradient-to-br from-white to-slate-50 dark:from-slate-900 dark:to-slate-800 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center justify-between group">
+            <div>
+              <p class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-2">
+                Aggregate Revenue</p>
+              <h3 class="text-5xl font-black text-red-600 dark:text-red-500 tracking-tighter">₹{{
+                reports()?.totalRevenue | number:'1.0-0' }}</h3>
+            </div>
+            <div
+              class="w-16 h-16 rounded-3xl bg-red-500/10 flex items-center justify-center transition-all group-hover:scale-110 group-hover:bg-red-500 group-hover:text-white">
+              <lucide-icon [name]="Icons.TrendingUp" class="w-8 h-8"></lucide-icon>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8" *ngIf="reports()">
+          <!-- Status Table -->
+          <div
+            class="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-6">
+            <h3 class="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+              <lucide-icon [name]="Icons.Activity" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></lucide-icon>
+              By Status
+            </h3>
+            <div class="overflow-hidden rounded-xl border border-slate-100 dark:border-slate-800">
+              <table class="w-full text-left text-xs">
+                <thead
+                  class="bg-slate-50 dark:bg-slate-800 text-[10px] uppercase font-black text-slate-400 tracking-widest">
+                  <tr>
+                    <th class="px-4 py-3">Status</th>
+                    <th class="px-4 py-3 text-right">Count</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-50 dark:divide-slate-800">
+                  <tr *ngFor="let item of reports()?.deliveriesByStatus | keyvalue"
+                    class="hover:bg-slate-50 dark:hover:bg-slate-800">
+                    <td class="px-4 py-3 font-bold text-slate-700 dark:text-slate-300">{{ item.key }}</td>
+                    <td class="px-4 py-3 text-right font-black text-slate-900 dark:text-white">{{ item.value }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="space-y-4 pt-4 border-t border-slate-50 dark:border-slate-800">
+              <div *ngFor="let item of reports()?.deliveriesByStatus | keyvalue" class="space-y-1">
+                <div class="flex justify-between text-[10px] font-black uppercase tracking-widest">
+                  <span class="text-slate-400">{{ item.key }}</span>
+                </div>
+                <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-indigo-500 transition-all duration-1000"
+                    [style.width]="getBarWidth(item.value, reports()!.totalDeliveries)"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service Table -->
+          <div
+            class="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-6">
+            <h3 class="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+              <lucide-icon [name]="Icons.Truck" class="w-5 h-5 text-blue-600 dark:text-blue-400"></lucide-icon>
+              By Service
+            </h3>
+            <div class="overflow-hidden rounded-xl border border-slate-100 dark:border-slate-800">
+              <table class="w-full text-left text-xs">
+                <thead
+                  class="bg-slate-50 dark:bg-slate-800 text-[10px] uppercase font-black text-slate-400 tracking-widest">
+                  <tr>
+                    <th class="px-4 py-3">Type</th>
+                    <th class="px-4 py-3 text-right">Count</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-50 dark:divide-slate-800">
+                  <tr *ngFor="let item of reports()?.deliveriesByServiceType | keyvalue"
+                    class="hover:bg-slate-50 dark:hover:bg-slate-800">
+                    <td class="px-4 py-3 font-bold text-slate-700 dark:text-slate-300">{{ item.key }}</td>
+                    <td class="px-4 py-3 text-right font-black text-slate-900 dark:text-white">{{ item.value }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="space-y-4 pt-4 border-t border-slate-50 dark:border-slate-800">
+              <div *ngFor="let item of reports()?.deliveriesByServiceType | keyvalue" class="space-y-1">
+                <div class="flex justify-between text-[10px] font-black uppercase tracking-widest">
+                  <span class="text-slate-400">{{ item.key }}</span>
+                </div>
+                <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-blue-500 transition-all duration-1000"
+                    [style.width]="getBarWidth(item.value, reports()!.totalDeliveries)"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- City Table -->
+          <div
+            class="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800 space-y-6">
+            <h3 class="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+              <lucide-icon [name]="Icons.Globe" class="w-5 h-5 text-green-600 dark:text-green-400"></lucide-icon>
+              Top Cities
+            </h3>
+            <div class="overflow-hidden rounded-xl border border-slate-100 dark:border-slate-800">
+              <table class="w-full text-left text-xs">
+                <thead
+                  class="bg-slate-50 dark:bg-slate-800 text-[10px] uppercase font-black text-slate-400 tracking-widest">
+                  <tr>
+                    <th class="px-4 py-3">City</th>
+                    <th class="px-4 py-3 text-right">Count</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-50 dark:divide-slate-800">
+                  <tr *ngFor="let item of getTopCities()" class="hover:bg-slate-50 dark:hover:bg-slate-800">
+                    <td class="px-4 py-3 font-bold text-slate-700 dark:text-slate-300">{{ item[0] }}</td>
+                    <td class="px-4 py-3 text-right font-black text-slate-900 dark:text-white">{{ item[1] }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="space-y-4 pt-4 border-t border-slate-50 dark:border-slate-800">
+              <div *ngFor="let item of getTopCities()" class="space-y-1">
+                <div class="flex justify-between text-[10px] font-black uppercase tracking-widest">
+                  <span class="text-slate-400">{{ item[0] }}</span>
+                </div>
+                <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-green-500 transition-all duration-1000"
+                    [style.width]="getBarWidth(item[1], reports()!.totalDeliveries)"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ng-template #noReports>
+          <div
+            class="bg-white dark:bg-slate-900 p-20 rounded-3xl text-center border border-slate-100 dark:border-slate-800">
+            <div class="flex flex-col items-center gap-6">
+              <div
+                class="w-20 h-20 bg-slate-50 dark:bg-slate-800 rounded-3xl flex items-center justify-center text-slate-300">
+                <lucide-icon [name]="Icons.FileBarChart" class="w-10 h-10"></lucide-icon>
+              </div>
+              <div>
+                <p class="text-xl font-black text-slate-900 dark:text-white mb-1">No report data available</p>
+                <p class="text-sm text-slate-400 font-medium">Click REGENERATE to synchronize system analytics.</p>
+              </div>
+              <button (click)="loadReports()"
+                class="text-red-600 font-black text-xs uppercase tracking-widest hover:underline decoration-2 underline-offset-4">Regenerate
+                Now</button>
+            </div>
+          </div>
+        </ng-template>
+      </div>
+
+      <!-- SECTION 5 — FEIGN TOOLS -->
+      <div *ngIf="activeSection() === 'feign-tools'" class="animate-in space-y-8">
+        <div class="flex flex-col">
+          <p class="text-sm font-black text-red-600 uppercase tracking-widest mb-1">Cross-Service Sync</p>
+          <h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">System Sync Tools</h2>
+        </div>
+
+        <div
+          class="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+          <!-- Integrated Search Panel -->
+          <div class="p-8 border-b border-slate-50 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-800/20">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <!-- Search by ID -->
+              <div class="space-y-4">
+                <label class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Find
+                  External Record (By ID)</label>
+                <div class="flex gap-2">
+                  <input type="number" [(ngModel)]="searchIdInput" placeholder="ID"
+                    class="border-2 border-slate-100 dark:border-slate-800 rounded-xl px-4 py-2.5 w-full focus:outline-none focus:border-red-500 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 transition-all font-bold text-sm">
+                  <button (click)="getFeignDelivery()"
+                    class="bg-slate-900 dark:bg-red-600 text-white px-6 rounded-xl font-black text-xs whitespace-nowrap shadow-lg">Fetch</button>
+                </div>
+              </div>
+              <!-- Search by Tracking No -->
+              <div class="space-y-4">
+                <label class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Fetch
+                  Tracking Timeline (By No)</label>
+                <div class="flex gap-2">
+                  <input type="text" [(ngModel)]="feignTrackingNo" placeholder="PX000000"
+                    class="border-2 border-slate-100 dark:border-slate-800 rounded-xl px-4 py-2.5 w-full focus:outline-none focus:border-red-500 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 transition-all font-bold text-sm">
+                  <button (click)="getFeignTracking()"
+                    class="bg-slate-900 dark:bg-red-600 text-white px-6 rounded-xl font-black text-xs whitespace-nowrap shadow-lg">Track</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feign Search Error State -->
+          <div *ngIf="feignSearchError()"
+            class="p-8 bg-red-50/50 dark:bg-red-900/10 border-b border-slate-100 dark:border-slate-800 animate-in">
+            <div
+              class="flex items-center gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-red-200 dark:border-red-900/30">
+              <div
+                class="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-900/50 flex items-center justify-center text-red-600 dark:text-red-400">
+                <lucide-icon [name]="Icons.RefreshCw" class="w-5 h-5 rotate-45"></lucide-icon>
+              </div>
+              <div>
+                <h4 class="text-sm font-black text-slate-900 dark:text-white">External Record Not Found</h4>
+                <p class="text-[10px] font-bold text-slate-500 dark:text-slate-400">The requested data was not found in
+                  the external microservice.</p>
+              </div>
+              <button (click)="feignSearchError.set(false)"
+                class="ml-auto text-xs font-black text-slate-400 hover:text-slate-600 uppercase tracking-widest">Dismiss</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Result Display (Only shows if search results exist) -->
+          <div *ngIf="detailDelivery() || feignTracking().length > 0"
+            class="p-8 bg-slate-50/50 dark:bg-slate-800/30 border-b border-slate-100 dark:border-slate-800">
+            <!-- ID Result -->
+            <div *ngIf="detailDelivery()"
+              class="mb-8 p-6 bg-slate-900 rounded-2xl border border-slate-800 relative overflow-hidden group">
+              <div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                <lucide-icon [name]="Icons.Box" class="w-20 h-20 text-white"></lucide-icon>
+              </div>
+              <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="md:col-span-2 grid grid-cols-2 gap-6">
+                  <div>
+                    <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">External Identity
+                    </p>
+                    <p class="text-xl font-black text-white">#{{ detailDelivery().id }}</p>
+                    <p class="text-[10px] font-mono text-red-400 font-bold">{{ detailDelivery().trackingNumber }}</p>
+                  </div>
+                  <div>
+                    <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Service & Status</p>
+                    <div class="flex items-center gap-2">
+                      <span [class]="getStatusClass(detailDelivery().status)"
+                        class="px-3 py-1 rounded-lg text-[9px] font-black uppercase">{{ detailDelivery().status
+                        }}</span>
+                      <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">{{
+                        detailDelivery().serviceType }}</span>
+                    </div>
+                  </div>
+                  <div>
+                    <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Customer</p>
+                    <p class="text-xs font-bold text-slate-300">{{ detailDelivery().customerEmail || 'Guest' }}</p>
+                  </div>
+                  <div>
+                    <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Logistics Charges
+                    </p>
+                    <p class="text-lg font-black text-white">₹{{ detailDelivery().charges | number:'1.2-2' }}</p>
+                  </div>
+                </div>
+                <div class="border-l border-slate-800 pl-8 space-y-4">
+                  <div>
+                    <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Route Detail</p>
+                    <p class="text-[11px] font-bold text-white flex items-center gap-2">
+                      {{ detailDelivery().senderAddress?.city }}
+                      <lucide-icon [name]="Icons.TrendingUp" class="w-3 h-3 rotate-90 text-red-500"></lucide-icon>
+                      {{ detailDelivery().receiverAddress?.city }}
+                    </p>
+                  </div>
+                  <div *ngIf="detailDelivery().packageDetails">
+                    <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Package Specs</p>
+                    <p class="text-[10px] text-slate-400 font-medium">
+                      {{ detailDelivery().packageDetails.weightKg }}kg |
+                      {{ detailDelivery().packageDetails.lengthCm }}x{{ detailDelivery().packageDetails.widthCm }}x{{
+                      detailDelivery().packageDetails.heightCm }}cm
+                    </p>
+                  </div>
+                  <div class="text-right pt-2">
+                    <button (click)="detailDelivery.set(null)"
+                      class="text-[10px] font-black text-red-500 uppercase hover:text-red-400 transition-colors">Close
+                      Record</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timeline Result -->
+            <div *ngIf="feignTracking().length > 0"
+              class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800">
+              <div class="flex justify-between items-center mb-6">
+                <h4 class="text-xs font-black text-slate-900 dark:text-white uppercase tracking-widest">Tracking
+                  Timeline Result</h4>
+                <button (click)="feignTracking.set([])"
+                  class="text-slate-300 hover:text-red-500 transition-colors"><lucide-icon [name]="Icons.RefreshCw"
+                    class="w-4 h-4 rotate-45"></lucide-icon></button>
+              </div>
+              <div class="space-y-4">
+                <div *ngFor="let event of feignTracking()"
+                  class="flex items-start gap-4 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-700">
+                  <div class="p-2 bg-white dark:bg-slate-800 rounded-lg shadow-sm">
+                    <lucide-icon [name]="Icons.Clock" class="w-3 h-3 text-red-500"></lucide-icon>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex justify-between">
+                      <span [class]="getStatusClass(event.status)"
+                        class="px-2 py-0.5 rounded text-[8px] font-black uppercase">{{ event.status }}</span>
+                      <span class="text-[9px] font-bold text-slate-400">{{ (event.timestamp || event.eventTime) |
+                        date:'MMM d, HH:mm' }}</span>
+                    </div>
+                    <p class="text-sm font-black text-slate-900 dark:text-white mt-1">{{ event.location }}</p>
+                    <p class="text-[10px] text-slate-500 dark:text-slate-400 italic">{{ event.description }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- All Deliveries Table -->
+          <div>
+            <div class="p-8 flex justify-between items-center">
+              <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight">Full System Synchronization
+              </h3>
+              <button (click)="loadFeignDeliveries()"
+                class="p-3 bg-slate-50 dark:bg-slate-800 text-slate-400 hover:text-red-600 rounded-xl transition-all">
+                <lucide-icon [name]="Icons.RefreshCw" [class]="isLoading() ? 'animate-spin' : ''"
+                  class="w-5 h-5"></lucide-icon>
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead
+                  class="bg-slate-50/50 dark:bg-slate-800/50 text-[10px] uppercase text-slate-400 dark:text-slate-500 font-black tracking-widest">
+                  <tr>
+                    <th class="px-8 py-5">ID</th>
+                    <th class="px-8 py-5">Tracking No</th>
+                    <th class="px-8 py-5">Status</th>
+                    <th class="px-8 py-5">Service Type</th>
+                    <th class="px-8 py-5">From/To</th>
+                    <th class="px-8 py-5">Charges</th>
+                    <th class="px-8 py-5 text-center">Created</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-50 dark:divide-slate-800">
+                  <tr *ngFor="let d of feignDeliveries()"
+                    class="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
+                    <td class="px-8 py-6 font-black text-slate-900 dark:text-white">#{{ d.id }}</td>
+                    <td class="px-8 py-6 font-mono text-xs text-slate-500">{{ d.trackingNumber }}</td>
+                    <td class="px-8 py-6">
+                      <span [class]="getStatusClass(d.status)"
+                        class="px-3 py-1 rounded-lg text-[9px] font-black uppercase whitespace-nowrap">
+                        {{ d.status }}
+                      </span>
+                    </td>
+                    <td class="px-8 py-6 text-slate-600 dark:text-slate-300 font-bold text-xs uppercase">{{
+                      d.serviceType }}</td>
+                    <td class="px-8 py-6 text-slate-500 dark:text-slate-400 text-[10px] font-bold">
+                      <div class="flex items-center gap-1">
+                        {{ d.senderAddress?.city || 'N/A' }}
+                        <lucide-icon [name]="Icons.TrendingUp" class="w-3 h-3 rotate-90 opacity-20"></lucide-icon>
+                        {{ d.receiverAddress?.city || 'N/A' }}
+                      </div>
+                    </td>
+                    <td class="px-8 py-6 font-black text-slate-900 dark:text-white">₹{{ d.charges | number:'1.2-2' }}
+                    </td>
+                    <td class="px-8 py-6 text-slate-400 text-[10px] font-bold text-center">{{ d.createdAt | date:'MMM d,
+                      y' }}</td>
+                  </tr>
+                  <tr *ngIf="feignDeliveries().length === 0">
+                    <td colspan="7" class="px-10 py-32 text-center">
+                      <div class="flex flex-col items-center gap-6 animate-in fade-in zoom-in duration-500">
+                        <div
+                          class="w-24 h-24 bg-slate-50 dark:bg-slate-800 rounded-[2rem] flex items-center justify-center text-slate-300">
+                          <lucide-icon [name]="Icons.Database" class="w-12 h-12"></lucide-icon>
+                        </div>
+                        <div class="space-y-1">
+                          <p class="font-black text-2xl text-slate-900 dark:text-white tracking-tight">External Sync
+                            Required</p>
+                          <p class="text-slate-400 dark:text-slate-500 font-medium text-sm">No synchronized records
+                            found. Click refresh to pull data.</p>
+                        </div>
+                        <button (click)="loadFeignDeliveries()"
+                          class="text-red-600 font-black text-xs uppercase tracking-widest hover:underline decoration-2 underline-offset-4">Sync
+                          Microservices</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 6 — USERS -->
+      <div *ngIf="activeSection() === 'users'" class="animate-in space-y-8">
+        <div class="flex flex-col">
+          <p class="text-sm font-black text-red-600 uppercase tracking-widest mb-1">Access Control</p>
+          <h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">User Management</h2>
+        </div>
+
+        <div
+          class="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+          <!-- Integrated Search and List Panel -->
+          <div
+            class="p-8 border-b border-slate-50 dark:border-slate-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 bg-slate-50/30 dark:bg-slate-800/20">
+            <div class="flex-1 w-full max-w-md">
+              <div class="flex gap-2">
+                <div class="relative flex-1">
+                  <lucide-icon [name]="Icons.Search"
+                    class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 z-10"></lucide-icon>
+                  <input type="text" [(ngModel)]="userSearchIdInput" placeholder="Find User by ID..."
+                    class="border-2 border-slate-100 dark:border-slate-800 rounded-xl pl-12 pr-4 py-2.5 w-full focus:outline-none focus:border-red-500 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 transition-all font-bold text-sm"
+                    inputmode="numeric" pattern="[0-9]*">
+                </div>
+                <button (click)="findUserById()"
+                  class="bg-slate-900 dark:bg-red-600 text-white px-6 rounded-xl font-black text-xs shadow-lg">Search</button>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <h3 class="text-lg font-black text-slate-900 dark:text-white hidden md:block">Full System Accounts</h3>
+              <button (click)="loadUsers()"
+                class="p-3 bg-white dark:bg-slate-800 text-slate-400 hover:text-red-600 rounded-xl shadow-sm transition-all">
+                <lucide-icon [name]="Icons.RefreshCw" class="w-5 h-5"></lucide-icon>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick View Result -->
+          <div *ngIf="selectedUser()"
+            class="p-8 bg-blue-50/50 dark:bg-blue-900/10 border-b border-slate-100 dark:border-slate-800 animate-in">
+            <div
+              class="flex justify-between items-center bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-blue-100 dark:border-blue-900/30 relative">
+              <button (click)="selectedUser.set(null)"
+                class="absolute top-2 right-2 p-2 text-slate-300 hover:text-red-500 transition-colors"><lucide-icon
+                  [name]="Icons.RefreshCw" class="w-4 h-4 rotate-45"></lucide-icon></button>
+              <div class="flex items-center gap-6">
+                <div
+                  class="w-12 h-12 rounded-2xl bg-blue-600 flex items-center justify-center text-white text-xl font-black shadow-lg">
+                  {{ selectedUser().fullName?.charAt(0) }}
+                </div>
+                <div>
+                  <h4 class="text-lg font-black text-slate-900 dark:text-white">{{ selectedUser().fullName }}</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">{{ selectedUser().email }}</p>
+                  <span
+                    class="inline-block mt-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 text-[8px] font-black uppercase border border-blue-100 dark:border-blue-900/50">{{
+                    selectedUser().role }}</span>
+                </div>
+              </div>
+              <button (click)="deleteUser(selectedUser().id)"
+                class="px-6 py-2.5 bg-red-600 text-white rounded-xl font-black text-[10px] uppercase shadow-lg shadow-red-500/20 active:scale-95 transition-all">Terminate
+                Account</button>
+            </div>
+          </div>
+
+          <!-- User Search Error State -->
+          <div *ngIf="userSearchError()"
+            class="p-8 bg-red-50/50 dark:bg-red-900/10 border-b border-slate-100 dark:border-slate-800 animate-in">
+            <div
+              class="flex items-center gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-red-200 dark:border-red-900/30">
+              <div
+                class="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-900/50 flex items-center justify-center text-red-600 dark:text-red-400">
+                <lucide-icon [name]="Icons.RefreshCw" class="w-5 h-5 rotate-45"></lucide-icon>
+              </div>
+              <div>
+                <h4 class="text-sm font-black text-slate-900 dark:text-white">User Identity Not Found</h4>
+                <p class="text-[10px] font-bold text-slate-500 dark:text-slate-400">No system account exists with ID #{{
+                  userSearchIdInput }}</p>
+              </div>
+              <button (click)="userSearchError.set(false)"
+                class="ml-auto text-xs font-black text-slate-400 hover:text-slate-600 uppercase tracking-widest">Dismiss</button>
+            </div>
+          </div>
+
+          <!-- Users Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left">
+              <thead
+                class="bg-slate-50/50 dark:bg-slate-800/50 text-[10px] uppercase text-slate-400 dark:text-slate-500 font-black tracking-widest">
+                <tr>
+                  <th class="px-8 py-5">ID</th>
+                  <th class="px-8 py-5">Full Identity</th>
+                  <th class="px-8 py-5">Email Address</th>
+                  <th class="px-8 py-5 text-center">System Role</th>
+                  <th class="px-8 py-5 text-center">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-50 dark:divide-slate-800">
+                <tr *ngFor="let u of allUsers()"
+                  class="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors group">
+                  <td class="px-8 py-6 font-black text-slate-900 dark:text-white">#{{ u.id }}</td>
+                  <td
+                    class="px-8 py-6 font-black text-slate-800 dark:text-slate-200 group-hover:text-red-600 transition-colors">
+                    {{ u.fullName }}</td>
+                  <td class="px-8 py-6 text-slate-500 dark:text-slate-400 font-medium text-sm">{{ u.email }}</td>
+                  <td class="px-8 py-6 text-center">
+                    <span
+                      class="px-4 py-1.5 rounded-full bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[9px] font-black border border-slate-100 dark:border-slate-700 uppercase group-hover:bg-blue-50 group-hover:text-blue-600 transition-all">{{
+                      u.role }}</span>
+                  </td>
+                  <td class="px-8 py-6 text-center">
+                    <div class="flex items-center justify-center gap-4">
+                      <button (click)="userSearchIdInput = u.id; findUserById()"
+                        class="text-blue-600 font-black text-[10px] uppercase tracking-wider hover:underline decoration-2">View</button>
+                      <button (click)="deleteUser(u.id)"
+                        class="text-red-600 font-black text-[10px] uppercase tracking-wider hover:underline decoration-2">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="allUsers().length === 0">
+                  <td colspan="5" class="px-10 py-32 text-center">
+                    <div class="flex flex-col items-center gap-6 animate-in fade-in zoom-in duration-500">
+                      <div
+                        class="w-24 h-24 bg-slate-50 dark:bg-slate-800 rounded-[2rem] flex items-center justify-center text-slate-300">
+                        <lucide-icon [name]="Icons.Users" class="w-12 h-12"></lucide-icon>
+                      </div>
+                      <div class="space-y-1">
+                        <p class="font-black text-2xl text-slate-900 dark:text-white tracking-tight">No system users</p>
+                        <p class="text-slate-400 dark:text-slate-500 font-medium text-sm">The user database is currently
+                          empty or unavailable.</p>
+                      </div>
+                      <button (click)="loadUsers()"
+                        class="text-red-600 font-black text-xs uppercase tracking-widest hover:underline decoration-2 underline-offset-4">Reload
+                        Users</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MODALS -->
+
+  <!-- Detail Modal -->
+  <div *ngIf="showDetailModal()"
+    class="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div
+      class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden animate-in border border-white/20 dark:border-slate-700/30">
+      <div class="p-8 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+        <h3 class="text-2xl font-black text-slate-900 dark:text-white">Delivery Profile #{{ selectedDelivery()?.id }}
+        </h3>
+        <button (click)="showDetailModal.set(false)"
+          class="p-2 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-500 rounded-xl transition-all">
+          <lucide-icon [name]="Icons.RefreshCw" class="w-6 h-6 rotate-45"></lucide-icon>
+        </button>
+      </div>
+      <div class="p-10 max-h-[70vh] overflow-y-auto custom-scrollbar">
+        <div class="grid grid-cols-2 gap-10">
+          <div class="space-y-2">
+            <label class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Tracking
+              Identity</label>
+            <p class="font-black text-slate-900 dark:text-white text-2xl tracking-tighter">{{
+              selectedDelivery()?.trackingNumber }}</p>
+          </div>
+          <div class="space-y-2">
+            <label class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Current
+              Status</label>
+            <div>
+              <span [class]="getStatusClass(selectedDelivery()?.status)"
+                class="px-5 py-2 rounded-full text-xs font-black uppercase shadow-lg shadow-black/5 border border-white/10 dark:border-slate-700/50">
+                {{ selectedDelivery()?.status }}
+              </span>
+            </div>
+          </div>
+          <div class="col-span-2 py-8 border-y border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-8">
+            <div class="space-y-2">
+              <label
+                class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Customer
+                Details</label>
+              <p class="font-black text-slate-800 dark:text-slate-200 text-lg">{{ selectedDelivery()?.customerEmail }}
+              </p>
+              <p class="text-xs font-bold text-slate-400 dark:text-slate-500">Database ID: {{
+                selectedDelivery()?.customerId }}</p>
+            </div>
+            <div class="space-y-2">
+              <label class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Service
+                & Charges</label>
+              <p class="font-black text-slate-800 dark:text-slate-200 text-lg">{{ selectedDelivery()?.serviceType }}</p>
+              <p class="text-xl font-black text-red-600 dark:text-red-500 mt-1">₹{{ selectedDelivery()?.charges |
+                number:'1.2-2' }}</p>
+            </div>
+          </div>
+          <div class="col-span-1 space-y-2">
+            <label class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Origin
+              Terminal</label>
+            <p class="font-black text-slate-800 dark:text-slate-200">{{ selectedDelivery()?.senderCity }}</p>
+          </div>
+          <div class="col-span-1 space-y-2">
+            <label
+              class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Destination
+              Terminal</label>
+            <p class="font-black text-slate-800 dark:text-slate-200">{{ selectedDelivery()?.receiverCity }}</p>
+          </div>
+          <div class="col-span-2 pt-6 border-t border-slate-100 dark:border-slate-800 space-y-4"
+            *ngIf="selectedDelivery()?.exceptionReason || selectedDelivery()?.resolvedNote">
+            <div *ngIf="selectedDelivery()?.exceptionReason"
+              class="p-4 bg-red-50 dark:bg-red-900/10 rounded-2xl border border-red-100 dark:border-red-900/30">
+              <label
+                class="text-[10px] font-black text-red-600 dark:text-red-400 uppercase tracking-widest block mb-2">Logged
+                Exception Reason</label>
+              <p class="text-sm font-medium text-slate-700 dark:text-slate-300 italic">"{{
+                selectedDelivery()?.exceptionReason }}"</p>
+            </div>
+            <div *ngIf="selectedDelivery()?.resolvedNote"
+              class="p-4 bg-green-50 dark:bg-green-900/10 rounded-2xl border border-green-100 dark:border-green-900/30">
+              <label
+                class="text-[10px] font-black text-green-600 dark:text-green-400 uppercase tracking-widest block mb-2">Resolution
+                Audit Log</label>
+              <p class="text-sm font-medium text-slate-700 dark:text-slate-300 italic">"{{
+                selectedDelivery()?.resolvedNote }}"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="p-8 bg-slate-50/50 flex justify-end">
+        <button (click)="showDetailModal.set(false)"
+          class="bg-slate-900 text-white px-10 py-3 rounded-2xl font-black hover:bg-slate-800 transition-all shadow-xl shadow-slate-200">Return
+          to List</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Update Status Modal -->
+  <div *ngIf="showUpdateStatusModal()"
+    class="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div
+      class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-3xl shadow-2xl w-full max-w-md animate-in border border-white/20 dark:border-slate-700/30">
+      <div class="p-8 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+        <h3 class="text-2xl font-black text-slate-900 dark:text-white">Update Delivery Status</h3>
+        <button (click)="showUpdateStatusModal.set(false)"
+          class="p-2 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-500 rounded-xl transition-all">
+          <lucide-icon [name]="Icons.RefreshCw" class="w-6 h-6 rotate-45"></lucide-icon>
+        </button>
+      </div>
+      <form [formGroup]="statusUpdateForm" (ngSubmit)="updateDeliveryStatus()" class="p-10">
+        <div class="space-y-6">
+          <p
+            class="text-sm font-medium text-slate-500 dark:text-slate-400 bg-slate-100/50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-200/50 dark:border-slate-700/50">
+            Updating status for shipment <span class="text-slate-900 dark:text-white font-black">#{{
+              selectedDelivery()?.id }}</span>
+          </p>
+          <div class="space-y-2">
+            <label class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Select
+              New Delivery Status</label>
+            <select formControlName="status"
+              class="border-2 border-slate-100 dark:border-slate-800 rounded-2xl px-6 py-4 w-full focus:outline-none focus:border-red-500 text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 transition-all font-bold cursor-pointer appearance-none">
+              <option value="DRAFT">Draft</option>
+              <option value="BOOKED">Booked</option>
+              <option value="PICKED_UP">Picked Up</option>
+              <option value="IN_TRANSIT">In Transit</option>
+              <option value="OUT_FOR_DELIVERY">Out For Delivery</option>
+              <option value="DELIVERED">Delivered</option>
+              <option value="DELAYED">Delayed</option>
+              <option value="FAILED">Failed</option>
+              <option value="RETURNED">Returned</option>
+            </select>
+          </div>
+        </div>
+        <div class="mt-10 flex gap-4">
+          <button type="button" (click)="showUpdateStatusModal.set(false)"
+            class="flex-1 bg-slate-100 text-slate-600 px-6 py-4 rounded-2xl font-black transition-all hover:bg-slate-200">Cancel</button>
+          <button type="submit" [disabled]="statusUpdateForm.invalid || isLoading()"
+            class="flex-1 btn-primary text-white px-6 py-4 rounded-2xl font-black shadow-xl shadow-red-500/20">
+            <span *ngIf="!isLoading()">Update Status</span>
+            <span *ngIf="isLoading()">Submitted...</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Flag Modal -->
+  <div *ngIf="showFlagModal()"
+    class="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div
+      class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-3xl shadow-2xl w-full max-w-md animate-in border border-white/20 dark:border-slate-700/30">
+      <div class="p-8 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+        <h3 class="text-2xl font-black text-slate-900 dark:text-white">Flag Terminal Exception</h3>
+        <button (click)="showFlagModal.set(false)"
+          class="p-2 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-500 rounded-xl transition-all">
+          <lucide-icon [name]="Icons.RefreshCw" class="w-6 h-6 rotate-45"></lucide-icon>
+        </button>
+      </div>
+      <form [formGroup]="flagForm" (ngSubmit)="flagException()" class="p-10">
+        <div class="space-y-6">
+          <p
+            class="text-sm font-medium text-slate-500 dark:text-slate-400 bg-yellow-50/50 dark:bg-yellow-900/10 p-4 rounded-2xl border border-yellow-200/50 dark:border-yellow-700/30">
+            Flagging critical exception for <span class="text-slate-900 dark:text-white font-black">#{{
+              selectedDelivery()?.id }}</span>
+          </p>
+          <div class="space-y-2">
+            <label class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Delivery
+              ID</label>
+            <input type="number" formControlName="id" readonly
+              class="border-2 border-slate-100 dark:border-slate-800 rounded-2xl px-6 py-4 w-full bg-slate-100 dark:bg-slate-800 text-slate-500 font-bold outline-none cursor-not-allowed">
+          </div>
+          <div class="space-y-2">
+            <label class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Detailed
+              Exception Reason</label>
+            <textarea formControlName="reason" rows="4" placeholder="Enter detailed cause for the delay or failure..."
+              class="border-2 border-slate-100 dark:border-slate-800 rounded-2xl px-6 py-4 w-full focus:outline-none focus:border-red-500 text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 transition-all font-bold"></textarea>
+          </div>
+        </div>
+        <div class="mt-10 flex gap-4">
+          <button type="button" (click)="showFlagModal.set(false)"
+            class="flex-1 bg-slate-100 text-slate-600 px-6 py-4 rounded-2xl font-black transition-all hover:bg-slate-200">Cancel</button>
+          <button type="submit" [disabled]="flagForm.invalid || isLoading()"
+            class="flex-1 btn-primary text-white px-6 py-4 rounded-2xl font-black shadow-xl shadow-red-500/20">
+            <span *ngIf="!isLoading()">Flag Exception</span>
+            <span *ngIf="isLoading()">Submitted...</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Resolve Modal -->
+  <div *ngIf="showResolveModal()"
+    class="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div class="bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl w-full max-w-md animate-in border border-white/20">
+      <div class="p-8 border-b border-slate-100 flex justify-between items-center">
+        <h3 class="text-2xl font-black text-slate-900">Resolve Exception</h3>
+        <button (click)="showResolveModal.set(false)"
+          class="p-2 hover:bg-red-50 hover:text-red-500 rounded-xl transition-all">
+          <lucide-icon [name]="Icons.RefreshCw" class="w-6 h-6 rotate-45"></lucide-icon>
+        </button>
+      </div>
+      <form [formGroup]="resolveForm" (ngSubmit)="resolveException()" class="p-10">
+        <div class="space-y-6">
+          <p class="text-sm font-medium text-slate-500 bg-green-50/50 p-4 rounded-2xl border border-green-200/50">
+            Resolving exception for shipment <span class="text-slate-900 font-black">#{{ selectedDelivery()?.id
+              }}</span>
+          </p>
+          <div class="space-y-2">
+            <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Delivery ID</label>
+            <input type="number" formControlName="id" readonly
+              class="border-2 border-slate-100 rounded-2xl px-6 py-4 w-full bg-slate-100 text-slate-500 font-bold outline-none cursor-not-allowed">
+          </div>
+          <div class="space-y-2">
+            <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest">New Target Status</label>
+            <select formControlName="newStatus"
+              class="border-2 border-slate-100 rounded-2xl px-6 py-4 w-full focus:outline-none focus:border-red-500 text-slate-700 bg-slate-50 transition-all font-bold cursor-pointer appearance-none">
+              <option value="DRAFT">Draft</option>
+              <option value="BOOKED">Booked</option>
+              <option value="PICKED_UP">Picked Up</option>
+              <option value="IN_TRANSIT">In Transit</option>
+              <option value="OUT_FOR_DELIVERY">Out For Delivery</option>
+              <option value="DELIVERED">Delivered</option>
+              <option value="DELAYED">Delayed</option>
+              <option value="FAILED">Failed</option>
+              <option value="RETURNED">Returned</option>
+            </select>
+          </div>
+          <div class="space-y-2">
+            <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Resolution Audit Note</label>
+            <textarea formControlName="resolvedNote" rows="4" placeholder="Enter resolution steps taken..."
+              class="border-2 border-slate-100 rounded-2xl px-6 py-4 w-full focus:outline-none focus:border-red-500 text-slate-700 bg-slate-50 transition-all font-bold"></textarea>
+          </div>
+        </div>
+        <div class="mt-10 flex gap-4">
+          <button type="button" (click)="showResolveModal.set(false)"
+            class="flex-1 bg-slate-100 text-slate-600 px-6 py-4 rounded-2xl font-black transition-all hover:bg-slate-200">Cancel</button>
+          <button type="submit" [disabled]="resolveForm.invalid || isLoading()"
+            class="flex-1 btn-primary text-white px-6 py-4 rounded-2xl font-black shadow-xl shadow-green-500/20">
+            <span *ngIf="!isLoading()">Resolve Record</span>
+            <span *ngIf="isLoading()">Submitted...</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create Delivery Modal -->
+  <div *ngIf="showCreateModal()"
+    class="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div
+      class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-[2.5rem] shadow-2xl w-full max-w-4xl overflow-hidden animate-in border border-white/20 dark:border-slate-700/30">
+      <div class="p-8 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+          <div class="p-2 bg-red-50 dark:bg-red-900/20 rounded-xl">
+            <lucide-icon [name]="Icons.PlusCircle" class="w-6 h-6 text-red-600 dark:text-red-400"></lucide-icon>
+          </div>
+          <h3 class="text-2xl font-black text-slate-900 dark:text-white">Create New Delivery</h3>
+        </div>
+        <button (click)="showCreateModal.set(false)"
+          class="p-2 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-500 rounded-xl transition-all">
+          <lucide-icon [name]="Icons.RefreshCw" class="w-6 h-6 rotate-45"></lucide-icon>
+        </button>
+      </div>
+
+      <form [formGroup]="adminDeliveryForm" (ngSubmit)="createAdminDelivery()" class="p-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="space-y-2">
+            <label class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Tracking
+              Number <span class="text-red-500">*</span></label>
+            <input type="text" formControlName="trackingNumber" placeholder="e.g. PX123456"
+              class="border-2 border-slate-100 dark:border-slate-800 rounded-2xl px-6 py-4 w-full focus:outline-none focus:border-red-500 text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/50 transition-all font-bold">
+          </div>
+          <div class="space-y-2">
+            <label class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Customer
+              ID <span class="text-red-500">*</span></label>
+            <input type="number" formControlName="customerId" placeholder="e.g. 1"
+              class="border-2 border-slate-100 dark:border-slate-800 rounded-2xl px-6 py-4 w-full focus:outline-none focus:border-red-500 text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/50 transition-all font-bold">
+          </div>
+          <div class="space-y-2">
+            <label class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Customer
+              Email</label>
+            <input type="email" formControlName="customerEmail" placeholder="customer@example.com"
+              class="border-2 border-slate-100 dark:border-slate-800 rounded-2xl px-6 py-4 w-full focus:outline-none focus:border-red-500 text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/50 transition-all font-bold">
+          </div>
+          <div class="space-y-2">
+            <label class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Service
+              Type <span class="text-red-500">*</span></label>
+            <select formControlName="serviceType"
+              class="border-2 border-slate-100 dark:border-slate-800 rounded-2xl px-6 py-4 w-full focus:outline-none focus:border-red-500 text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/50 transition-all appearance-none cursor-pointer font-bold">
+              <option value="STANDARD">Standard</option>
+              <option value="EXPRESS">Express</option>
+              <option value="OVERNIGHT">Overnight</option>
+              <option value="ECONOMY">Economy</option>
+            </select>
+          </div>
+          <div class="space-y-2">
+            <label class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Status
+              <span class="text-red-500">*</span></label>
+            <select formControlName="status"
+              class="border-2 border-slate-100 dark:border-slate-800 rounded-2xl px-6 py-4 w-full focus:outline-none focus:border-red-500 text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/50 transition-all appearance-none cursor-pointer font-bold">
+              <option value="DRAFT">DRAFT</option>
+              <option value="BOOKED">BOOKED</option>
+              <option value="PICKED_UP">PICKED_UP</option>
+              <option value="IN_TRANSIT">IN_TRANSIT</option>
+              <option value="OUT_FOR_DELIVERY">OUT_FOR_DELIVERY</option>
+              <option value="DELIVERED">DELIVERED</option>
+              <option value="DELAYED">DELAYED</option>
+              <option value="FAILED">FAILED</option>
+              <option value="RETURNED">RETURNED</option>
+            </select>
+          </div>
+          <div class="space-y-2">
+            <label class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Charges
+              (rupees) <span class="text-red-500">*</span></label>
+            <input type="number" formControlName="charges" placeholder="e.g. 450"
+              class="border-2 border-slate-100 dark:border-slate-800 rounded-2xl px-6 py-4 w-full focus:outline-none focus:border-red-500 text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/50 transition-all font-bold">
+          </div>
+          <div class="space-y-2">
+            <label class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Sender
+              City</label>
+            <input type="text" formControlName="senderCity" placeholder="Origin City"
+              class="border-2 border-slate-100 dark:border-slate-800 rounded-2xl px-6 py-4 w-full focus:outline-none focus:border-red-500 text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/50 transition-all font-bold">
+          </div>
+          <div class="space-y-2">
+            <label class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">Receiver
+              City</label>
+            <input type="text" formControlName="receiverCity" placeholder="Destination City"
+              class="border-2 border-slate-100 dark:border-slate-800 rounded-2xl px-6 py-4 w-full focus:outline-none focus:border-red-500 text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/50 transition-all font-bold">
+          </div>
+        </div>
+
+        <div class="mt-12 flex gap-4">
+          <button type="button" (click)="showCreateModal.set(false)"
+            class="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-8 py-4 rounded-2xl font-black transition-all hover:bg-slate-200 dark:hover:bg-slate-700">Cancel</button>
+          <button type="submit" [disabled]="adminDeliveryForm.invalid || isLoading()"
+            class="flex-1 btn-primary text-white px-8 py-4 rounded-2xl font-black shadow-xl shadow-red-500/20 disabled:opacity-50 flex items-center justify-center gap-2">
+            <span *ngIf="!isLoading()">Create Delivery Record</span>
+            <span *ngIf="isLoading()" class="flex items-center gap-2">
+              <lucide-icon [name]="Icons.RefreshCw" class="w-5 h-5 animate-spin"></lucide-icon>
+              Creating...
+            </span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</div>
